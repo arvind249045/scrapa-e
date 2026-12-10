@@ -1,12 +1,12 @@
 """Social-sector filter: find the tenders an NGO or social-service agency can bid on.
 
-Sibling of tender_opportunity_filter (the GenAI one), same shape: read the ledgers,
+Sibling of tender_opportunity_filter, same shape: read the ledgers,
 score each tender title against keyword tiers, push out obvious non-matches with a
 negative list, and return a scored shortlist where every row says why it matched.
-It is a separate script, not a tier of the GenAI filter, because the two negative
+It is a separate script, not a tier of that filter, because the two negative
 lists contradict each other: "awareness programme", "capacity building training",
-"skill development training" and "workshop" are noise for AI work and the core of
-NGO work.
+"skill development training" and "workshop" are noise for the other filter's tiers and
+the core of NGO work.
 
 Tiers, strongest first:
   ngo       the tender names the bidder type: NGO, voluntary organisation, civil

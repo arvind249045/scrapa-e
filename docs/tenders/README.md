@@ -1,12 +1,13 @@
 # Tender Hunter
 
-One of the two real products built on scrapa (the other is Porter, documented separately).
+A worked example of an agent built on scrapa: ~60 Indian tender websites scraped on a
+nightly schedule.
 
 Every night it watches ~59 Indian government tender portals, keeps an incremental ledger of
-every tender it has ever seen, returns only what is new, shortlists the ones that look like
-GenAI or LLM build work, reads each shortlisted tender's eligibility text, has an LLM judge
-the fit, then writes a Google Sheet and emails a summary. Nothing is scraped twice and
-nothing is missed after a failed night.
+every tender it has ever seen, and returns only what is new. An optional keyword/relevance
+filter can shortlist the tenders that match your own criteria, read each shortlisted
+tender's eligibility text, and have an LLM judge the fit, before it writes a Google Sheet
+and emails a summary. Nothing is scraped twice and nothing is missed after a failed night.
 
 It has two halves:
 1. **The scrapa scripts** (the engine): the listeners, the router, the filter, the
@@ -43,7 +44,7 @@ static data for **active (production) runs only**, not manual test executions.
 | `doitc_rajasthan_new_tenders_listener` | DoIT&C / RISL Rajasthan | the router |
 | `html_tender_page_listener` | Any organisation's own tender page; `url`, `site` | the router |
 | `it_dept_tenders_listener` | Central and state IT bodies the generic page listener could not read | the router |
-| `tender_opportunity_filter` | Keyword layer that shortlists GenAI/LLM build tenders (recall mode keeps borderline ones for the LLM) | n8n "Keyword filter" |
+| `tender_opportunity_filter` | Keyword layer that shortlists tenders matching your own keyword tiers (recall mode keeps borderline ones for the LLM) | n8n "Keyword filter" |
 | `tender_eligibility_text` | For each shortlisted row, the tender document plus every file nested inside it, as text for the LLM | n8n "Fetch eligibility" |
 | `document_bundle_text` | Reads a tender document and everything nested in it (PDF links, DOCX links, ZIP members) | used by the eligibility script |
 | `gem_award_search` | Looks up what similar closed GeM bids were awarded at | the LLM agent, as a tool |
@@ -78,11 +79,11 @@ Import `docs/tenders/tenderhunter.n8n.json`. It is 22 nodes. Flow:
    `…/scripts/tender_eligibility_text/run?wait=600` with
    `{ params: { rows, max_rows: 60, max_chars: 6000, workers: 6 } }`.
 9. **Build agent input** shapes `{ today, tenders: [...] }`. The **AI Agent** (a bid desk
-   analyst system prompt for a GenAI/LLM product company, on **OpenAI Chat Model**) judges
-   fit. Its tools: **Search past GeM awards** (`gem_award_search`) and **Send summary
-   email** (Gmail).
-10. **Keep GenAI builds** + **Append to GenAI** write the LLM-approved builds to the GenAI
-    tab of the sheet.
+   analyst system prompt that you point at whatever work you are bidding on, on **OpenAI
+   Chat Model**) judges fit. Its tools: **Search past GeM awards** (`gem_award_search`) and
+   **Send summary email** (Gmail).
+10. **Keep shortlisted** + **Append shortlisted** write the LLM-approved tenders to the
+    shortlist tab of the sheet.
 
 ## Minimum setup to run it in your n8n
 
@@ -95,8 +96,8 @@ Import `docs/tenders/tenderhunter.n8n.json`. It is 22 nodes. Flow:
    | Google Sheets OAuth2 (`googleSheetsOAuth2Api`) | `Google Sheets account 73` | The Google account that owns the output sheet |
    | OpenAI (`openAiApi`) | `OpenAi account 103` | OpenAI API key for the analyst LLM |
    | Gmail OAuth2 (`gmailOAuth2`) | `Gmail account 88` | The account that emails the summary |
-3. **Point the Google Sheets nodes** (Create spreadsheet, Append to Ledger, Append to GenAI)
-   at your own spreadsheet/tabs.
+3. **Point the Google Sheets nodes** (Create spreadsheet, Append to Ledger, Append
+   shortlisted) at your own spreadsheet/tabs.
 4. **Set the recipient** in "Send summary email".
 5. **Confirm the scrapa scripts exist.** If you use the shared scrapa instance they are
    already published (`GET /scripts`). If you run your own scrapa, publish them from

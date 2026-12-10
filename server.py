@@ -249,7 +249,7 @@ SAVED_SCRIPT_TIMEOUT_SECONDS = int(
 
 # How many HTTP saved-script runs execute at once, each in its own subprocess. These
 # used to share the 10-thread bulk pool with the finishers of offloaded tools, so on
-# 2026-09-29 a burst of porter_fare calls filled all 10 threads with runs waiting on
+# 2026-09-29 a burst of saved-script calls filled all 10 threads with runs waiting on
 # inner jobs whose finishers were queued behind them: 627 jobs stuck, zero CPU.
 SAVED_SCRIPT_MAX_CONCURRENT = int(os.environ.get("SAVED_SCRIPT_MAX_CONCURRENT", "24"))
 

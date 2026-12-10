@@ -1,6 +1,6 @@
 {
   "name": "tender_opportunity_filter",
-  "description": "Layer one of a two-layer filter: GenAI keyword tiers over tender rows, handing survivors to an LLM downstream. genai is the default tier (chatbots, voice bots, assistants, RAG, agents, document AI, NL query, speech/Indic AI); ai_ml is opt-in; the broad software tier is removed. No vendor brand names, so licence and subscription buys stay out. Guarded bare-AI rule catches 'with AI Capabilities'. GeM category prefix stripped before scoring. Score the ledgers on disk, an exported CSV (csv_path), or rows posted straight from n8n (rows). recall=true now keeps only score >= 0. Every row carries lead",
+  "description": "Layer one of a two-layer filter: keyword tiers over tender rows, handing survivors to an LLM downstream. The tiers are a worked example you replace with your own vocabulary: genai is the default tier (chatbots, voice bots, assistants, RAG, agents, document AI, NL query, speech/Indic AI); ai_ml is opt-in; a broad software tier was removed as noise. No vendor brand names, so licence and subscription buys stay out. Guarded bare-AI rule catches 'with AI Capabilities'. GeM category prefix stripped before scoring. Score the ledgers on disk, an exported CSV (csv_path), or rows posted straight from n8n (rows). recall=true now keeps only score >= 0. Every row carries lead",
   "engine": "camoufox",
   "saved_at": "2026-09-16T12:20:29.114972",
   "runs": 8,

@@ -146,7 +146,7 @@ Each ledger also has a `state/meta.json`, with its version, last full sweep, row
 
 ### The opportunity filter
 
-`tender_opportunity_filter` is layer one of a two-layer shortlist: keyword tiers over tender titles, with an LLM making the final call downstream. The tiers are `genai` (generative AI, LLM, RAG, chatbots, voice bots and assistants) and `ai_ml` (classic AI and ML); the default is `genai` only. Brand names and licence or hardware purchases are excluded on purpose, because those are resales nobody can bid on as a builder.
+`tender_opportunity_filter` is layer one of a two-layer shortlist: keyword tiers over tender titles, with an LLM making the final call downstream. It ships with example tiers you replace with your own vocabulary: `genai` (generative AI, LLM, RAG, chatbots, voice bots and assistants) and `ai_ml` (classic AI and ML); the default is `genai` only. Brand names and licence or hardware purchases are excluded on purpose, so licence and resale tenders stay out of the shortlist.
 
 | Param | Meaning |
 |---|---|

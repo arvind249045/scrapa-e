@@ -1,16 +1,16 @@
-"""Opportunity filter: skim every tender ledger for the work we can actually bid on.
+"""Opportunity filter: skim every tender ledger for the tenders that match your keyword tiers.
 
 Layer two on top of the listeners. The ledgers hold everything scraped; this reads them
-and returns only the tenders whose text matches what we sell, scored and tiered, so a
-person or an LLM only ever looks at a shortlist.
+and returns only the tenders whose text matches the keyword tiers you define, scored and
+tiered, so a person or an LLM only ever looks at a shortlist.
 
-Tiers, strongest first:
-  genai     generative AI, LLMs, RAG, agents, chatbots, voice bots and assistants:
-            the LLM-wrapper build work we actually sell. No vendor or brand names,
-            so licence and subscription purchases stay out.
+The tiers below are a worked EXAMPLE; replace the KEYWORDS and WEIGHTS with whatever you
+are bidding on. Tiers, strongest first:
+  genai     generative AI, LLMs, RAG, agents, chatbots, voice bots and assistants.
+            No vendor or brand names, so licence and subscription purchases stay out.
   ai_ml     optional classic AI and ML: prediction, vision, OCR, speech, analytics.
             Opt in with tiers=["genai","ai_ml"].
-The broad software/SI/ERP/portal tier is deliberately gone: it produced only noise
+A broad software/SI/ERP/portal tier was removed because it produced only noise
 (8 of 8 junk on a measured 4,882-lead batch). A tender matching only civil, supply
 or manpower vocabulary is pushed out by the negative list, which is how
 "supply of transformer" stops looking like AI.

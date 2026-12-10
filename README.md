@@ -3,25 +3,20 @@
 Scrapa is a hosted scraping and automation engine. You write a Python job once, publish
 it, and from then on call it by name over MCP or plain HTTP. Its outbound traffic leaves
 through an Indian mobile IP (a Tailscale exit node), so Indian government and commerce
-portals that block foreign or datacentre IPs (GeM, CPPP, state e-procurement, Porter)
-work.
+portals that block foreign or datacentre IPs (GeM, CPPP, state e-procurement) work.
 
 - Live: `https://scrapa-mcp-production.up.railway.app`
 - Health (open, no auth): `GET /health`
 - Agent guide, served live: `GET /readme` (source: `SCRAPA_AGENT_GUIDE.md`)
 
-## The two real projects built on scrapa
+## The real project built on scrapa
 
-Scrapa is the engine. Two finished products run on top of it. Everything else in the repo
-is either the engine itself or, in `archive/`, clearly-marked junk you can ignore.
+Scrapa is the engine. One finished product runs on top of it, as a worked example of how
+to build your own agent on scrapa. Everything else in the repo is the engine itself.
 
 | Project | What it is | Docs |
 |---|---|---|
-| **Tender Hunter** | Nightly watch of ~59 Indian tender portals with an incremental ledger, GenAI-build shortlisting, LLM eligibility judging, and an emailed summary. Includes the n8n workflow and the minimum setup to run it. | [`docs/tenders/`](docs/tenders/) |
-| **Porter** | Porter customer-app login and in-app API (fare, and more) from the Indian mobile IP. | see [Porter fare workflow](docs/porter/README.md) |
-
-`archive/` is internal scratch (old laptop-build notes, one-off dev scripts). Not part of
-the product. See `archive/README.md`.
+| **Tender Hunter** | Nightly watch of ~59 Indian tender portals with an incremental ledger that returns only what is new, an optional keyword/relevance filter, and an emailed summary. Includes the n8n workflow and the minimum setup to run it. | [`docs/tenders/`](docs/tenders/) |
 
 ## The engine runs on Railway and builds straight from this repo
 
@@ -128,9 +123,9 @@ Software Priority sites, plus GeM, CPPP, DoIT&C and generic NIC and HTML pages),
 each to the right listener, and returns new leads in one de-duplicated schema.
 `mode=snapshot` returns every open tender instead of only new ones.
 
-**Filters** (layered, cheap first): `tender_opportunity_filter` is a keyword layer that
-shortlists GenAI build tenders for an LLM to judge downstream. `tender_social_filter`
-does the NGO and social-sector tiers. `tender_eligibility_text` and `document_bundle_text`
+**Filters** (layered, cheap first): `tender_opportunity_filter` is an optional keyword layer
+that shortlists tenders matching your own keyword tiers for an LLM to judge downstream.
+`tender_social_filter` does the NGO and social-sector tiers. `tender_eligibility_text` and `document_bundle_text`
 pull the bid PDF and every document nested inside it (GeM ATC, scope, buyer docs, ZIP
 members) as text for the LLM to read. `gem_award_search` looks up what similar closed
 bids were awarded at. `tender_leads_peek` is a read-only count of what is new since the
@@ -149,50 +144,6 @@ you send back next time. Ledgers: `GET /files/govt-tenders/<source>/state/ledger
 Rules for tender work: keep it incremental (ledger, only new after first run), never bulk
 download PDFs (the volume is small, record links instead), and keep parallelism at 6
 workers or fewer. Full param and ledger reference: `SCRAPA_AGENT_GUIDE.md`.
-
-## The Porter login flow: how it runs
-
-`porter_api` is a saved workflow that talks to the Porter customer app gateway
-(`customerapp-gateway.porter.in`) from the Indian mobile IP. It is what lets an assistant
-log in as the account holder and then call authenticated Porter endpoints.
-
-**Actions** (`params.action`): `check_exists`, `send_otp`, `verify_otp`, and a generic
-authenticated `call`.
-
-**The session-identity rule (this is the whole trick).** Porter binds an OTP challenge to
-a login session identified by four headers: `device_id_v2`, `installation-id`,
-`app-session-id`, `login-id`. If `verify_otp` is sent without the same four values that
-`send_otp` used, Porter cannot match the code and returns `406 {"error":"OTP expired."}`.
-That message is generic: it fires for a wrong or unmatched OTP too, not only a real
-timeout. An early version sent only `device_id_v2`, so every valid code looked expired.
-
-**How the script handles it.** On `send_otp` the script mints the four IDs at random (a
-16-hex device id and three v4 UUIDs), sends the SMS, and returns the four IDs in its
-result. The caller reuses that same set on `verify_otp`. A correct code then validates and
-Porter returns `{"customer": {"auth_token": ...}}`. No emulator or VM is needed at login
-runtime, plain HTTP with synthetic IDs mints a token, as long as Porter adds no
-attestation later.
-
-**Call it:**
-```
-# 1. send: mints and returns device_id, installation_id, app_session_id, login_id
-curl -s -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" \
-  -d '{"params": {"action": "send_otp", "mobile": "9653810720"}}' \
-  "$B/scripts/porter_api/run?wait=60"
-
-# 2. verify: pass the OTP plus the SAME four ids from step 1
-curl -s -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" \
-  -d '{"params": {"action": "verify_otp", "mobile": "9653810720", "otp": "123456",
-       "device_id": "...", "installation_id": "...", "app_session_id": "...",
-       "login_id": "..."}}' \
-  "$B/scripts/porter_api/run?wait=60"
-```
-
-**n8n wiring.** The workflow "Porter OTP via Scrapa" calls `POST /scripts/porter_api/run`
-from an HTTP node. Send OTP returns the four IDs under `body.items[0].data`; Verify OTP
-references those plus the OTP. Keep the two legs on one session: never regenerate the IDs
-between send and verify. Related: `porter_fare` (coordinate and vehicle fare estimate; see
-[Porter fare workflow](docs/porter/README.md)).
 
 ## Local development
 
