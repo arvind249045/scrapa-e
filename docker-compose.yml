@@ -1,0 +1,58 @@
+services:
+  scraper-mcp:
+    build: .
+    container_name: scraper-mcp
+    ports:
+      - "8000:8000"
+      - "6080:6080"
+    shm_size: "2gb"
+    environment:
+      - PROXY_POOL=${PROXY_POOL:-}
+      - MCP_SESSIONS_DIR=/app/datasets
+
+      # --- Exposure controls -------------------------------------------------
+      # ENABLE_TUNNEL=1 raises a Cloudflare quick tunnel at boot and prints a public
+      # https://<random>.trycloudflare.com URL. Off by default: the tunnel is meant to
+      # be short-lived, so prefer raising it on demand with
+      #   docker exec scraper-mcp python /app/tunnel.py start
+      - ENABLE_TUNNEL=${ENABLE_TUNNEL:-0}
+
+      # Bearer token for /mcp and /sse (/health stays open). Empty means NO auth,
+      # which is only safe while port 8000 is private. With ENABLE_TUNNEL=1 and this
+      # empty, entrypoint.sh generates one and prints it — the tunnel is never
+      # raised unauthenticated.
+      - MCP_AUTH_TOKEN=${MCP_AUTH_TOKEN:-}
+
+      # execute_browser_script and run_custom_playwright_script exec() arbitrary code
+      # as root. Enabled by default for local use; forced to 0 whenever the tunnel is
+      # raised, because publishing them is remote code execution.
+      - MCP_ALLOW_CODE_EXECUTION=${MCP_ALLOW_CODE_EXECUTION:-1}
+      # Escape hatch to keep them enabled even on a public tunnel. You almost
+      # certainly do not want this.
+      - TUNNEL_ALLOW_CODE_EXECUTION=${TUNNEL_ALLOW_CODE_EXECUTION:-0}
+    volumes:
+      # The WHOLE repo, not just server.py. Python packages and the browser
+      # binaries live outside /app, so they survive this mount untouched.
+      #
+      # Why: previously only server.py was mounted, so editing entrypoint.sh,
+      # requirements.txt or the tests silently did nothing until someone
+      # remembered a full rebuild — and auto_sync.py only ever runs
+      # `docker restart`. Now a restart genuinely applies everything except
+      # Dockerfile and requirements.txt changes (which still need --build).
+      #
+      # Bonus: tests are directly runnable, e.g.
+      #   docker exec scraper-mcp python /app/tests/live_smoke.py
+      # instead of piping them over stdin.
+      #
+      # Research datasets land in ./datasets on the host, so they survive
+      # rebuilds. NOTE: changing a volume needs `docker compose up -d`;
+      # `docker restart` cannot apply it.
+      - ./:/app
+    networks:
+      - scraper-net
+    restart: unless-stopped
+
+networks:
+  scraper-net:
+    driver: bridge
+    name: scraper-net

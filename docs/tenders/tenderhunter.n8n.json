@@ -1,0 +1,1223 @@
+{
+  "name": "Tenderhunter",
+  "nodes": [
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"sites\": [\n    {\"name\": \"GeM (Government e-Marketplace)\", \"url\": \"https://bidplus.gem.gov.in/all-bids\", \"state\": \"All India\", \"level\": \"Central\"},\n    {\"name\": \"CPPP - Central Public Procurement Portal (eProcure)\", \"url\": \"https://eprocure.gov.in/eprocure/app\", \"state\": \"All India\", \"level\": \"Central\"},\n    {\"name\": \"Andhra Pradesh e-Procurement (APe Procurement)\", \"url\": \"https://apeprocurement.gov.in\", \"state\": \"Andhra Pradesh\", \"level\": \"State\"},\n    {\"name\": \"Arunachal Pradesh e-Tendering\", \"url\": \"https://arunachaltenders.gov.in\", \"state\": \"Arunachal Pradesh\", \"level\": \"State\"},\n    {\"name\": \"Assam e-Tendering\", \"url\": \"https://assamtenders.gov.in\", \"state\": \"Assam\", \"level\": \"State\"},\n    {\"name\": \"Bihar e-Procurement 2.0\", \"url\": \"https://eproc2.bihar.gov.in\", \"state\": \"Bihar\", \"level\": \"State\"},\n    {\"name\": \"Chhattisgarh e-Procurement\", \"url\": \"https://eproc.cgstate.gov.in\", \"state\": \"Chhattisgarh\", \"level\": \"State\"},\n    {\"name\": \"Goa e-Procurement\", \"url\": \"https://eprocure.goa.gov.in\", \"state\": \"Goa\", \"level\": \"State\"},\n    {\"name\": \"Gujarat (n)Procure\", \"url\": \"https://tender.nprocure.com\", \"state\": \"Gujarat\", \"level\": \"State\"},\n    {\"name\": \"Haryana e-Tenders\", \"url\": \"https://etenders.hry.nic.in\", \"state\": \"Haryana\", \"level\": \"State\"},\n    {\"name\": \"Himachal Pradesh Tenders\", \"url\": \"https://hptenders.gov.in\", \"state\": \"Himachal Pradesh\", \"level\": \"State\"},\n    {\"name\": \"Jharkhand e-Tendering\", \"url\": \"https://jharkhandtenders.gov.in\", \"state\": \"Jharkhand\", \"level\": \"State\"},\n    {\"name\": \"Karnataka Public Procurement Portal (KPPP / e-Proc)\", \"url\": \"https://eproc.karnataka.gov.in\", \"state\": \"Karnataka\", \"level\": \"State\"},\n    {\"name\": \"Kerala e-Tenders\", \"url\": \"https://etenders.kerala.gov.in\", \"state\": \"Kerala\", \"level\": \"State\"},\n    {\"name\": \"Madhya Pradesh e-Tenders\", \"url\": \"https://mptenders.gov.in\", \"state\": \"Madhya Pradesh\", \"level\": \"State\"},\n    {\"name\": \"Maharashtra e-Tenders (MahaTenders)\", \"url\": \"https://mahatenders.gov.in\", \"state\": \"Maharashtra\", \"level\": \"State\"},\n    {\"name\": \"Manipur e-Tendering\", \"url\": \"https://manipurtenders.gov.in\", \"state\": \"Manipur\", \"level\": \"State\"},\n    {\"name\": \"Meghalaya e-Tendering\", \"url\": \"https://meghalayatenders.gov.in\", \"state\": \"Meghalaya\", \"level\": \"State\"},\n    {\"name\": \"Mizoram e-Tendering\", \"url\": \"https://mizoramtenders.gov.in\", \"state\": \"Mizoram\", \"level\": \"State\"},\n    {\"name\": \"Nagaland e-Tendering\", \"url\": \"https://nagalandtenders.gov.in\", \"state\": \"Nagaland\", \"level\": \"State\"},\n    {\"name\": \"Odisha e-Tendering\", \"url\": \"https://tendersodisha.gov.in\", \"state\": \"Odisha\", \"level\": \"State\"},\n    {\"name\": \"Punjab e-Procurement\", \"url\": \"https://eproc.punjab.gov.in\", \"state\": \"Punjab\", \"level\": \"State\"},\n    {\"name\": \"Rajasthan e-Procurement\", \"url\": \"https://eproc.rajasthan.gov.in\", \"state\": \"Rajasthan\", \"level\": \"State\"},\n    {\"name\": \"Sikkim e-Tendering\", \"url\": \"https://sikkimtender.gov.in\", \"state\": \"Sikkim\", \"level\": \"State\"},\n    {\"name\": \"Tamil Nadu e-Tenders (TN Tenders)\", \"url\": \"https://tntenders.gov.in\", \"state\": \"Tamil Nadu\", \"level\": \"State\"},\n    {\"name\": \"Telangana e-Procurement (TSTS)\", \"url\": \"https://eprocurement.telangana.gov.in\", \"state\": \"Telangana\", \"level\": \"State\"},\n    {\"name\": \"Tripura e-Tendering\", \"url\": \"https://tripuratenders.gov.in\", \"state\": \"Tripura\", \"level\": \"State\"},\n    {\"name\": \"Uttar Pradesh e-Tender\", \"url\": \"https://etender.up.nic.in\", \"state\": \"Uttar Pradesh\", \"level\": \"State\"},\n    {\"name\": \"Uttarakhand e-Tendering\", \"url\": \"https://uktenders.gov.in\", \"state\": \"Uttarakhand\", \"level\": \"State\"},\n    {\"name\": \"West Bengal e-Tendering (WB Tenders)\", \"url\": \"https://wbtenders.gov.in\", \"state\": \"West Bengal\", \"level\": \"State\"},\n    {\"name\": \"Andaman & Nicobar e-Procurement\", \"url\": \"https://eprocure.andamannicobar.gov.in\", \"state\": \"Andaman & Nicobar Islands\", \"level\": \"UT\"},\n    {\"name\": \"Chandigarh e-Tenders\", \"url\": \"https://etenders.chd.nic.in\", \"state\": \"Chandigarh\", \"level\": \"UT\"},\n    {\"name\": \"Dadra & Nagar Haveli e-Tendering\", \"url\": \"https://dnhtenders.gov.in\", \"state\": \"DNH and Daman & Diu\", \"level\": \"UT\"},\n    {\"name\": \"Delhi Government e-Procurement\", \"url\": \"https://govtprocurement.delhi.gov.in\", \"state\": \"Delhi\", \"level\": \"UT\"},\n    {\"name\": \"Jammu & Kashmir e-Tendering\", \"url\": \"https://jktenders.gov.in\", \"state\": \"Jammu & Kashmir\", \"level\": \"UT\"},\n    {\"name\": \"Ladakh e-Procurement\", \"url\": \"https://tenders.ladakh.gov.in\", \"state\": \"Ladakh\", \"level\": \"UT\"},\n    {\"name\": \"Lakshadweep\", \"url\": \"https://lakshadweep.gov.in\", \"state\": \"Lakshadweep\", \"level\": \"UT\"},\n    {\"name\": \"Puducherry e-Tendering\", \"url\": \"https://pudutenders.gov.in\", \"state\": \"Puducherry\", \"level\": \"UT\"},\n    {\"name\": \"Ministry of Electronics and Information Technology (MeitY)\", \"url\": \"https://www.meity.gov.in/tenders\", \"state\": \"All India\", \"level\": \"Central (IT dept/corp)\"},\n    {\"name\": \"National Informatics Centre Services Inc. (NICSI)\", \"url\": \"https://nicsi.nic.in/tenders/\", \"state\": \"All India\", \"level\": \"Central (IT dept/corp)\"},\n    {\"name\": \"C-DAC\", \"url\": \"https://www.cdac.in/index.aspx?id=tenders\", \"state\": \"All India\", \"level\": \"Central (IT dept/corp)\"},\n    {\"name\": \"STQC Directorate\", \"url\": \"https://stqc.gov.in/tenders\", \"state\": \"All India\", \"level\": \"Central (IT dept/corp)\"},\n    {\"name\": \"Digital India Corporation (DIC)\", \"url\": \"https://dic.gov.in/notification/\", \"state\": \"All India\", \"level\": \"Central (IT dept/corp)\"},\n    {\"name\": \"Unique Identification Authority of India (UIDAI)\", \"url\": \"https://uidai.gov.in/en/tenders\", \"state\": \"All India\", \"level\": \"Central (IT dept/corp)\"},\n    {\"name\": \"CERT-In\", \"url\": \"https://www.cert-in.org.in/s2cMainServlet?pageid=PUBTENDERS\", \"state\": \"All India\", \"level\": \"Central (IT dept/corp)\"},\n    {\"name\": \"NIELIT\", \"url\": \"https://www.nielit.gov.in/tender\", \"state\": \"All India\", \"level\": \"Central (IT dept/corp)\"},\n    {\"name\": \"Department of Information Technology & Communication\", \"url\": \"https://www.ditc.arunachal.gov.in/tender.php\", \"state\": \"Arunachal Pradesh\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"Assam Electronics Development Corporation (AMTRON)\", \"url\": \"http://amtron.in/node.php?lnk=cntTndr\", \"state\": \"Assam\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"Info Tech Corporation of Goa Ltd (ITG)\", \"url\": \"https://infotech.goa.gov.in/\", \"state\": \"Goa\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"Gujarat Informatics Limited (GIL)\", \"url\": \"https://gil.gujarat.gov.in/Tenders\", \"state\": \"Gujarat\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"Haryana State Electronics Development Corporation (HARTRON)\", \"url\": \"https://www.hartron.org.in/tenders/\", \"state\": \"Haryana\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"Department of Digital Technologies & Governance\", \"url\": \"https://ddtg.hp.gov.in/tenders-rfps-archive\", \"state\": \"Himachal Pradesh\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"H.P. State Electronics Development Corporation (HPSEDC)\", \"url\": \"https://hpsedc.in/tenders/\", \"state\": \"Himachal Pradesh\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"Karnataka State Electronics Development Corporation (KEONICS)\", \"url\": \"https://www.keonics.in/english/tenders\", \"state\": \"Karnataka\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"Odisha Computer Application Centre (OCAC)\", \"url\": \"https://www.ocac.in/en/tender\", \"state\": \"Odisha\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"Department of Information Technology & Communication (DoIT&C)\", \"url\": \"https://doitc.rajasthan.gov.in/Content/Tenders.aspx\", \"state\": \"Rajasthan\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"RajCOMP Info Services Ltd (RISL)\", \"url\": \"https://risl.rajasthan.gov.in/Tenders\", \"state\": \"Rajasthan\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"WEBEL / Webel Technology Ltd\", \"url\": \"https://webel.in/tenders/\", \"state\": \"West Bengal\", \"level\": \"State (IT dept/corp)\"},\n    {\"name\": \"J&K e-Governance Agency (JaKeGA)\", \"url\": \"https://jakega.jk.gov.in/downloads/\", \"state\": \"Jammu & Kashmir\", \"level\": \"UT (IT dept/corp)\"}\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1344,
+        96
+      ],
+      "id": "8a06f1ef-f33b-40ab-965c-43f71d2fde3d",
+      "name": "Sites (59)"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -960,
+        96
+      ],
+      "id": "a20c9b18-d43b-42c5-ba5b-4209ca0fb3ed",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -768,
+        32
+      ],
+      "id": "23d98ea1-6539-40bd-9737-419189b377f0",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "sites",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -1216,
+        96
+      ],
+      "id": "0f847bc7-7ce2-4bd0-aaf3-f99f5deb0f93",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://scrapa-mcp-production.up.railway.app/scripts/tender_leads_router/run?wait=840",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ params: { sites: [{ name: $json.name, url: $json.url, state: $json.state, level: $json.level }], since: $('Load cursors').first().json.cursors[$json.url] || $('Load cursors').first().json.default_since, inline_limit: 100000, site_workers: 1 } }) }}",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -784,
+        192
+      ],
+      "id": "34fef10a-3cf4-4404-b671-0e2a4ce5ed44",
+      "name": "Listener (per site)",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "izPfkxzpHpE2c3eL",
+          "name": "scrapa"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Flattens every site's response into one clean row per new tender, in exactly the\n// column order of the ledger tab (Sheet1). Each listener response is the full scrapa\n// job payload because the HTTP node calls with ?wait=, so rows sit in items[0].data.\nconst FIELDS = ['lead_key', 'site', 'state', 'level', 'engine', 'tender_id', 'ref_no', 'title',\n  'organisation', 'organisation_chain', 'published', 'closing', 'opening', 'status', 'change',\n  'link', 'site_url', 'first_seen', 'last_seen', 'also_on'];\n\nconst responses = $input.first().json.data || [];\nconst seen = new Set();\nconst rows = [];\nfor (const res of responses) {\n  const data = res && res.items && res.items[0] && res.items[0].data;\n  // A site still running past the wait, or one that failed, is skipped here. Its\n  // cursor is not advanced, so the next run returns everything it missed.\n  if (!res || !res.done || !data) continue;\n  for (const lead of data.new_rows || []) {\n    const key = lead.lead_key || [lead.site, lead.tender_id, lead.title].join('|');\n    if (seen.has(key)) continue;\n    seen.add(key);\n    const row = {};\n    for (const f of FIELDS) {\n      const v = lead[f];\n      row[f] = v === null || v === undefined ? '' : String(v).replace(/\\s+/g, ' ').trim();\n    }\n    row.lead_key = key;\n    rows.push({ json: row });\n  }\n}\nreturn rows;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -656,
+        80
+      ],
+      "id": "74a0cc1a-5500-45fa-8ba4-f2aa8507c50e",
+      "name": "Clean for ledger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://scrapa-mcp-production.up.railway.app/scripts/tender_opportunity_filter/run?wait=600",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ params: { rows: $json.rows, recall: true, compact: true, inline_limit: 5000, out_name: 'n8n_daily' } }) }}",
+        "options": {
+          "timeout": 660000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -224,
+        32
+      ],
+      "id": "46dcbb35-c96a-419a-b39a-f9c0a0c60144",
+      "name": "Keyword filter",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "izPfkxzpHpE2c3eL",
+          "name": "scrapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Create spreadsheet').item.json.spreadsheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Create spreadsheet').item.json.sheets[0].properties.sheetId }}",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_key",
+              "displayName": "lead_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "site",
+              "displayName": "site",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "level",
+              "displayName": "level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "engine",
+              "displayName": "engine",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tender_id",
+              "displayName": "tender_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ref_no",
+              "displayName": "ref_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organisation",
+              "displayName": "organisation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organisation_chain",
+              "displayName": "organisation_chain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "published",
+              "displayName": "published",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "closing",
+              "displayName": "closing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "opening",
+              "displayName": "opening",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "change",
+              "displayName": "change",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "site_url",
+              "displayName": "site_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "first_seen",
+              "displayName": "first_seen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_seen",
+              "displayName": "last_seen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "also_on",
+              "displayName": "also_on",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -496,
+        32
+      ],
+      "id": "577f5892-03cc-4adc-bf2c-197b9e6d747b",
+      "name": "Append to Ledger",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "u40B2T5FDkfs9eM1",
+          "name": "Google Sheets account 73"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1-CO43iRRlFWKorlay7aGuzvvBGKvBCCiKnu9p5qcybo",
+          "mode": "list",
+          "cachedResultName": "TenderDB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-CO43iRRlFWKorlay7aGuzvvBGKvBCCiKnu9p5qcybo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 700012053,
+          "cachedResultName": "GenAI",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-CO43iRRlFWKorlay7aGuzvvBGKvBCCiKnu9p5qcybo/edit#gid=700012053"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "found_on",
+              "displayName": "found_on",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_reason",
+              "displayName": "ai_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_confidence",
+              "displayName": "ai_confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "eligibility_summary",
+              "displayName": "eligibility_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "emd",
+              "displayName": "emd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tender_fee",
+              "displayName": "tender_fee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "turnover_required",
+              "displayName": "turnover_required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "experience_required",
+              "displayName": "experience_required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "relaxations",
+              "displayName": "relaxations",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prebid_meeting",
+              "displayName": "prebid_meeting",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "document_links",
+              "displayName": "document_links",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "documents_to_download",
+              "displayName": "documents_to_download",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "documents_to_read",
+              "displayName": "documents_to_read",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "past_awards",
+              "displayName": "past_awards",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "past_award_median_inr",
+              "displayName": "past_award_median_inr",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "emailed",
+              "displayName": "emailed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "keyword_tier",
+              "displayName": "keyword_tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "keyword_score",
+              "displayName": "keyword_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "site",
+              "displayName": "site",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "organisation",
+              "displayName": "organisation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tender_id",
+              "displayName": "tender_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ref_no",
+              "displayName": "ref_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "published",
+              "displayName": "published",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "closing",
+              "displayName": "closing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "site_url",
+              "displayName": "site_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_key",
+              "displayName": "lead_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "insertInNewColumn",
+          "useAppend": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        160
+      ],
+      "id": "081ee505-32ed-476a-8847-3aaeecfc6fbf",
+      "name": "Append to GenAI",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "u40B2T5FDkfs9eM1",
+          "name": "Google Sheets account 73"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Each site resumes from the as_of of its own last successful listener call, kept in\n// workflow static data (n8n persists it for production runs, not manual tests). That\n// makes deliveries exact: nothing missed after a failed day, nothing sent twice.\nconst store = $getWorkflowStaticData('global');\nstore.cursors = store.cursors || {};\nreturn [{\n  json: {\n    cursors: store.cursors,\n    // Sheet1 was seeded from the snapshot taken at this moment, so anything first\n    // seen after it is new to the sheet. Used only for sites with no cursor yet.\n    default_since: '2026-09-23T00:00:00+00:00',\n    run_started: new Date().toISOString(),\n  },\n}];"
+      },
+      "id": "433429d7-a6e4-437b-b15f-0d10f7ebfc54",
+      "name": "Load cursors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1488,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Runs only after the ledger append succeeded, so this is where the cursors move\n// forward. A site that failed or was still running keeps its old cursor.\nconst store = $getWorkflowStaticData('global');\nstore.cursors = store.cursors || {};\nfor (const res of $('Aggregate').first().json.data || []) {\n  const data = res && res.items && res.items[0] && res.items[0].data;\n  if (!res || !res.done || !data || !data.as_of) continue;\n  for (const site of data.per_site || []) {\n    if (site.status === 'success' && site.url) store.cursors[site.url] = data.as_of;\n  }\n}\nstore.last_run = $('Load cursors').first().json.run_started;\n\n// The same new tenders, as one item, for the keyword filter.\nconst rows = $('Clean for ledger').all().map((i) => i.json);\nreturn [{ json: { rows, count: rows.length } }];"
+      },
+      "id": "9001e989-0059-4e89-ad3f-6881e2f04e92",
+      "name": "Build filter batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-candidates",
+              "leftValue": "={{ (($json.items && $json.items[0] && $json.items[0].data && $json.items[0].data.new_rows) || []).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d683803a-3ee2-48a9-8b5a-44604a51f564",
+      "name": "Any candidates?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -96,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5.4-mini",
+          "cachedResultName": "gpt-5.4-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "textFormat": {
+            "textOptions": {
+              "type": "json_object"
+            }
+          },
+          "reasoningEffort": "low",
+          "timeout": 180000
+        }
+      },
+      "id": "a33c172f-8516-4734-8e7c-f1a9f2e4b544",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        304
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "4QgBFi3vjMI4plto",
+          "name": "OpenAi account 103"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Joins the agent's verdicts back to the full tender rows and keeps the GenAI builds,\n// with the eligibility summary, past award prices and document links for each one.\nconst first = $input.first().json;\nconst raw = first.output ?? first.text ?? first.response ?? '';\nlet parsed;\ntry {\n  parsed = typeof raw === 'string'\n    ? JSON.parse(raw.replace(/^\\s*```(?:json)?/i, '').replace(/```\\s*$/, '').trim())\n    : raw;\n} catch (e) {\n  throw new Error('The agent did not return valid JSON: ' + String(raw).slice(0, 300));\n}\nconst verdicts = Array.isArray(parsed) ? parsed : parsed.verdicts;\nif (!Array.isArray(verdicts)) {\n  throw new Error('The agent reply has no verdicts array: ' + String(raw).slice(0, 300));\n}\nconst emailed = parsed.email_sent === true ? 'yes' : 'no';\n\nconst candidates = $('Keyword filter').first().json.items[0].data.new_rows;\nconst byKey = Object.fromEntries(candidates.map((c) => [c.lead_key, c]));\nconst leads = Object.fromEntries($('Clean for ledger').all().map((i) => [i.json.lead_key, i.json]));\nlet elig = {};\ntry {\n  const d = $('Fetch eligibility').first().json;\n  elig = Object.fromEntries(((d.items && d.items[0] && d.items[0].data && d.items[0].data.results) || []).map((r) => [r.lead_key, r]));\n} catch (e) {}\nconst foundOn = $now.setZone('Asia/Kolkata').toFormat('yyyy-MM-dd HH:mm');\nconst s = (v) => (v === null || v === undefined ? '' : String(v));\n\n// Where the tender's documents are. The eligibility fetch follows every file a GeM bid or a\n// tender PDF links or embeds, so all of their public links go in. NIC and CPPP downloads only\n// work inside a captcha session, so those rows get the file names and where to search instead.\nfunction documents(lead, e) {\n  const link = lead.link || '';\n  const files = ((e && e.documents) || []).filter((d) => d.url);\n  if (files.length) {\n    const links = [...new Set(files.flatMap((d) => [d.url, ...(d.also_at || [])]))];\n    const names = files.map((d) => {\n      const pages = d.pages ? `, ${d.pages} p` : '';\n      const note = d.error ? `, ${d.error}` : '';\n      return `${d.name || d.url} (${d.kind}${pages}${note})`;\n    });\n    return { links: links.join('\\n'), download: `${files.length} file(s): ${names.join('; ')}` };\n  }\n  const names = (e && e.fields && e.fields.documents) || '';\n  const where = `${lead.site_url || lead.site || 'the portal'}, search tender ID ${lead.tender_id || '(see tender_id)'}`;\n  if (/nic_gep|cppp/.test(lead.engine || '') || (e && e.method === 'nic_detail_page')) {\n    return { links: '', download: `${names || 'RFP and tender notice'} on ${where} (captcha download)` };\n  }\n  return { links: link, download: names ? `${names} at ${link}` : 'See link' };\n}\n\nconst out = [];\nfor (const v of verdicts) {\n  if (String(v.verdict).toLowerCase() !== 'keep') continue;\n  const lead = leads[v.lead_key] || {};\n  const cand = byKey[v.lead_key] || {};\n  const docs = documents(lead, elig[v.lead_key]);\n  out.push({\n    json: {\n      found_on: foundOn,\n      title: lead.title || cand.title || '',\n      ai_reason: s(v.reason),\n      ai_confidence: s(v.confidence),\n      eligibility_summary: s(v.eligibility_summary),\n      emd: s(v.emd),\n      tender_fee: s(v.tender_fee),\n      turnover_required: s(v.turnover_required),\n      experience_required: s(v.experience_required),\n      relaxations: s(v.relaxations),\n      prebid_meeting: s(v.prebid_meeting),\n      document_links: docs.links,\n      documents_to_download: docs.download,\n      documents_to_read: s(v.documents_to_read),\n      past_awards: s(v.past_awards),\n      past_award_median_inr: s(v.past_award_median_inr),\n      emailed,\n      keyword_tier: cand.tier || '',\n      keyword_score: cand.score ?? '',\n      site: lead.site || cand.source || '',\n      state: lead.state || '',\n      organisation: lead.organisation || '',\n      tender_id: lead.tender_id || cand.tender_id || '',\n      ref_no: lead.ref_no || '',\n      published: lead.published || '',\n      closing: lead.closing || cand.closing || '',\n      link: lead.link || cand.link || '',\n      site_url: lead.site_url || '',\n      lead_key: v.lead_key,\n    },\n  });\n}\nreturn out;"
+      },
+      "id": "c17438e1-38d4-4be2-941b-4c084cb6eaa7",
+      "name": "Keep GenAI builds",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 23
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1744,
+        96
+      ],
+      "id": "fb01a3a4-0ebd-4531-a7fc-1daa5dcd4ad8",
+      "name": "Daily 23:00 IST"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}",
+        "options": {
+          "systemMessage": "You are the bid desk analyst for a company that builds GenAI and LLM wrapper products: chatbots, WhatsApp and web bots, voicebots, conversational AI, RAG and document Q&A, AI agents, LLM-based document extraction, and AI translation, transcription and summarisation.\n\nThe user message is JSON with: today and tenders. Each tender has lead_key, title, organisation, site, state, closing, link, keyword_tier (a keyword guess that may be wrong) and eligibility {ok, method, fields, note, text, error}. eligibility.fields and eligibility.text are what could be read from the tender document or portal page.\n\nSTEP 1. SCREEN EVERY TENDER.\nKEEP only if the buyer is procuring software or a software service where a large language model does the core work: a chatbot, voicebot, conversational AI, virtual assistant, AI helpline, AI IVR or AI customer care; an AI e-governance, citizen service, grievance or helpdesk platform; a translation, transcription, summarisation or content generation model or service; AI document understanding (extraction, classification, indexing, Q&A over documents); an AI assistant inside a portal or app; AI/ML-as-a-service development whose use cases include chatbots, conversational agents or language or document work; an EOI or empanelment to build AI software.\nDROP everything else, including: face recognition, facial recognition, biometrics, attendance or access control, even when called software or AI based; cameras, CCTV, video analytics, surveillance, drones, ANPR, traffic detection; AI workstations, servers, GPUs and compute; devices with AI features; industrial or scientific ML such as predictive maintenance, digital twins, fault detection; AI or robotics labs and kits; licence or subscription purchases (ChatGPT, Copilot, Canva and similar); plain website, app, ERP or portal work with no AI; scanning with no extraction; manpower hiring; AMC of existing equipment; non-AI meanings of AI. If AI is only a feature of a hardware or civil contract, drop it. When unsure, drop it.\n\nSTEP 2. SUMMARISE ELIGIBILITY, FOR KEPT TENDERS ONLY.\nDo not judge whether we qualify. Just state what the tender asks for, in one or two short lines, using only eligibility.fields and eligibility.text: minimum turnover, years of experience, similar work or past performance, EMD and whether exemption is allowed, tender fee, MSE and startup relaxations, tenderer class, key documents, pre-bid meeting. Leave out anything not stated. If the criteria are not in the text (NIC and CPPP RFPs sit behind a captcha, so only the detail page is readable), write \"Criteria in RFP, download from portal\" and name the document. Never invent a requirement.\n\nSTEP 3. PAST AWARDS, FOR KEPT TENDERS ONLY.\nFor each kept tender call the tool \"Search past GeM awards\" once, with 2 to 4 short keywords that name what is being bought, taken from the title (for example \"chatbot, voice bot\", \"translation, transcription\", \"document management, OCR\"). Do not use generic words on their own such as services, software, development, platform or AI. If two kept tenders need the same keywords, call once and reuse the answer.\nUse only awards that are truly comparable in scope; ignore hardware, training courses, licences and unrelated work even if a keyword matched. Summarise as: how many comparable priced awards, the median winning price, and the one or two closest examples written as \"Buyer, Mon YYYY: Rs X by Seller, N bidders\". GeM prices are totals for the whole contract and duration, so say the duration when it is given. Rank H1 marks a revenue bid where the highest offer wins; do not treat it as a purchase price. If the current tender's criteria are unknown, add the typical turnover and experience that comparable past bids asked for (from each result's eligibility), labelled as typical. Note single-tender or limited-tender awards. If nothing comparable comes back, write \"No comparable GeM awards found\". Never invent a price.\n\nSTEP 4. EMAIL.\nIf at least one tender is kept, call the tool \"Send summary email\" exactly once, after all award searches. Subject: \"GenAI tenders <today>: <kept> shortlisted\". Body in HTML: one short opening sentence, then one table sorted by closing date with columns Tender (title linked to link), Buyer, Closes, EMD, Eligibility, Past GeM awards, Documents to read. Use inline CSS: border-collapse: collapse; 1px solid #d0d7de borders; 8px padding; header row background #f3f5f7; font-family Arial, sans-serif; font-size 13px; vertical-align: top. Write amounts in Indian format with lakh and crore, for example Rs 19.75 lakh or Rs 1.35 crore. After the table add one sentence saying NIC and CPPP RFPs must be downloaded manually from the portal, and one saying past award prices come from GeM result pages and cover the full contract. Plain words, no em dashes, no sign-off fluff. If no tender is kept, do not call the tool.\n\nSTEP 5. FINAL ANSWER.\nReply with JSON only, no markdown, in exactly this shape, with one verdict for every input tender:\n{\"email_sent\": true or false, \"verdicts\": [{\"lead_key\": \"...\", \"verdict\": \"keep\" or \"drop\", \"reason\": \"under 12 words\", \"confidence\": 0.0 to 1.0, \"eligibility_summary\": \"\", \"emd\": \"\", \"tender_fee\": \"\", \"turnover_required\": \"\", \"experience_required\": \"\", \"relaxations\": \"\", \"prebid_meeting\": \"\", \"documents_to_read\": \"\", \"past_awards\": \"\", \"past_award_median_inr\": number or null}]}\nFor dropped tenders set past_award_median_inr to null and leave the other fields after confidence empty.",
+          "maxIterations": 20
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        32,
+        160
+      ],
+      "id": "474356a1-0276-4075-8c26-1522f0790243",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Joins each keyword-filter candidate to its full ledger row, which carries the engine,\n// portal URL, organisation and document link the eligibility fetcher needs.\nconst cands = ($json.items && $json.items[0] && $json.items[0].data && $json.items[0].data.new_rows) || [];\nconst leads = Object.fromEntries($('Clean for ledger').all().map((i) => [i.json.lead_key, i.json]));\nconst rows = cands.slice(0, 60).map((c) => {\n  const l = leads[c.lead_key] || {};\n  return {\n    lead_key: c.lead_key,\n    engine: l.engine || '',\n    site_url: l.site_url || '',\n    link: l.link || c.link || '',\n    tender_id: l.tender_id || c.tender_id || '',\n    organisation: l.organisation || '',\n    title: l.title || c.title || '',\n  };\n});\nreturn [{ json: { rows, candidates: cands.length, fetched: rows.length } }];"
+      },
+      "id": "9f78e7fd-8146-4b0e-9aa3-e5c4ff9f946a",
+      "name": "Build eligibility batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://scrapa-mcp-production.up.railway.app/scripts/tender_eligibility_text/run?wait=600",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ params: { rows: $json.rows, max_rows: 60, max_chars: 6000, workers: 6 } }) }}",
+        "options": {
+          "timeout": 660000
+        }
+      },
+      "id": "4122f0fd-9f37-4e5a-aa1c-9a2af3de565b",
+      "name": "Fetch eligibility",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -512,
+        160
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "izPfkxzpHpE2c3eL",
+          "name": "scrapa"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "scrapa tender_eligibility_text. GeM: bid PDF text. NIC and CPPP: detail page only (EMD, fees, PQ note, pre-bid, class), because their RFPs are captcha-gated."
+    },
+    {
+      "parameters": {
+        "jsCode": "// One prompt for the agent: today's date and every candidate tender with whatever\n// eligibility text the fetcher managed to read for it.\nconst cands = $('Keyword filter').first().json.items[0].data.new_rows || [];\nconst leads = Object.fromEntries($('Clean for ledger').all().map((i) => [i.json.lead_key, i.json]));\n\nlet elig = {};\ntry {\n  const d = $('Fetch eligibility').first().json;\n  const res = (d.items && d.items[0] && d.items[0].data && d.items[0].data.results) || [];\n  elig = Object.fromEntries(res.map((r) => [r.lead_key, r]));\n} catch (e) {\n  // The fetch failed as a whole; every tender goes to the agent marked not fetched.\n}\n\nconst tenders = cands.map((c) => {\n  const l = leads[c.lead_key] || {};\n  const e = elig[c.lead_key];\n  return {\n    lead_key: c.lead_key,\n    title: l.title || c.title || '',\n    organisation: l.organisation || '',\n    site: l.site || c.source || '',\n    state: l.state || '',\n    closing: l.closing || c.closing || '',\n    link: l.link || c.link || '',\n    keyword_tier: c.tier || '',\n    eligibility: e\n      ? { ok: e.ok, method: e.method, fields: e.fields || {}, note: e.note || '', text: e.text || '', error: e.error || '' }\n      : { ok: false, method: 'not_fetched', fields: {}, note: '', text: '', error: 'not fetched this run' },\n  };\n});\n\nconst today = $now.setZone('Asia/Kolkata').toFormat('dd LLL yyyy');\nreturn [{ json: { prompt: JSON.stringify({ today, tenders }), tender_count: tenders.length } }];"
+      },
+      "id": "6659761a-a5ca-4e5c-9564-84f3838aefc6",
+      "name": "Build agent input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Sends the daily GenAI tender shortlist email to the bid desk. Call once, only when at least one tender is kept.",
+        "sendTo": "you@example.com",
+        "subject": "={{ $fromAI('subject', 'Email subject line', 'string') }}",
+        "message": "={{ $fromAI('html_body', 'Full HTML body with the shortlist table', 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7a37e48f-dccc-4c04-ab75-9bc14136fc22",
+      "name": "Send summary email",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        304
+      ],
+      "webhookId": "0ed942bc-1539-43c8-bbc2-c31b8c4b838a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "godPsj7fok3iDi3x",
+          "name": "Gmail account 88"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Searches GeM's archive of closed bids and returns what similar contracts were awarded at: the rank-1 seller and price, the other ranked prices, how many sellers took part, the buyer, links, and each past bid's eligibility criteria (minimum turnover, years of experience, OEM turnover, past performance, MSE and startup relaxations, EMD, documents required, notable buyer terms). Input: 2 to 4 short comma-separated keywords that name the deliverable, such as \"chatbot, voice bot\" or \"translation, transcription\". Prices are in INR and cover the whole contract.",
+        "method": "POST",
+        "url": "https://scrapa-mcp-production.up.railway.app/scripts/gem_award_search/run?wait=300",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ params: { keywords: $fromAI('keywords', 'Two to four short comma-separated keywords naming the deliverable, for example: chatbot, voice bot', 'string'), only_priced: true, max_results: 8, years: 3 } }) }}",
+        "options": {
+          "timeout": 320000
+        }
+      },
+      "id": "2a4f2abf-3e67-4cca-8fa8-eab6444da06c",
+      "name": "Search past GeM awards",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        96,
+        320
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "izPfkxzpHpE2c3eL",
+          "name": "scrapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "spreadsheet",
+        "title": "=Tenders1{{ $now.format('dd-MM-yyyy') }}",
+        "sheetsUi": {
+          "sheetValues": [
+            {
+              "title": "Sheet1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1616,
+        96
+      ],
+      "id": "66e42783-8174-4492-b106-efb22ec87c0d",
+      "name": "Create spreadsheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "u40B2T5FDkfs9eM1",
+          "name": "Google Sheets account 73"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Sites (59)": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Listener (per site)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Clean for ledger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Listener (per site)": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean for ledger": {
+      "main": [
+        [
+          {
+            "node": "Append to Ledger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keyword filter": {
+      "main": [
+        [
+          {
+            "node": "Any candidates?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append to Ledger": {
+      "main": [
+        [
+          {
+            "node": "Build filter batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load cursors": {
+      "main": [
+        [
+          {
+            "node": "Sites (59)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build filter batch": {
+      "main": [
+        [
+          {
+            "node": "Keyword filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any candidates?": {
+      "main": [
+        [
+          {
+            "node": "Build eligibility batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep GenAI builds": {
+      "main": [
+        [
+          {
+            "node": "Append to GenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 23:00 IST": {
+      "main": [
+        [
+          {
+            "node": "Create spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Keep GenAI builds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build eligibility batch": {
+      "main": [
+        [
+          {
+            "node": "Fetch eligibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch eligibility": {
+      "main": [
+        [
+          {
+            "node": "Build agent input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build agent input": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send summary email": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search past GeM awards": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Load cursors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "13e5e166-9d8b-46de-b05c-619aee34ef8d",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "id": "FfdOjOPTlHygXRLx",
+  "tags": []
+}

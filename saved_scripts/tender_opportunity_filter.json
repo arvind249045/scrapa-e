@@ -1,0 +1,45 @@
+{
+  "name": "tender_opportunity_filter",
+  "description": "Layer one of a two-layer filter: GenAI keyword tiers over tender rows, handing survivors to an LLM downstream. genai is the default tier (chatbots, voice bots, assistants, RAG, agents, document AI, NL query, speech/Indic AI); ai_ml is opt-in; the broad software tier is removed. No vendor brand names, so licence and subscription buys stay out. Guarded bare-AI rule catches 'with AI Capabilities'. GeM category prefix stripped before scoring. Score the ledgers on disk, an exported CSV (csv_path), or rows posted straight from n8n (rows). recall=true now keeps only score >= 0. Every row carries lead",
+  "engine": "camoufox",
+  "saved_at": "2026-09-16T12:20:29.114972",
+  "runs": 8,
+  "last_status": "success",
+  "code_chars": 20015,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 1,
+  "publication_status": "verified",
+  "published_at": "2026-09-16T12:20:29.114876",
+  "verified_at": "2026-09-16T12:20:29.114876",
+  "code_sha256": "8e0b277c4f5db3fca2344365a8ce6d244ce1c167cbc09895c5f08d1d80d36aa7",
+  "workflow_spec": {
+    "source": "Tender rows from one of three inputs: the full-state ledgers under /app/datasets/govt-tenders (default), a CSV given by csv_path, or a rows array posted by the caller (for example the router's new_rows from n8n).",
+    "scope": "Every supplied tender is scored; those matching the requested tiers are returned, above min_score in precision mode or at score >= 0 in recall mode. Closed and expired tenders are skipped unless include_closed is set.",
+    "discovery": "Keyword scoring over the tender title in two tiers (genai 100, ai_ml 60 and opt-in). The broad software/SI/ERP/portal tier was removed after it returned 8 of 8 junk rows on a measured 4,882-lead batch. Conversational terms (chatbot, voice bot, virtual assistant, IVR) sit in genai rather than ai_ml so they win the tier. No vendor or brand names, so licence and subscription purchases are excluded and actively demoted. A guarded bare-AI regex catches phrasing like 'with AI Capabilities' while rejecting the Kolkata address 'AI Block'. GeM's category prefix ('... as a Service - ') is stripped before scoring so the real requirement is read instead of the taxonomy label. The issuing department's name is deliberately not scored. Gated tokens (llm, nlp, ocr, speech to text) only count with a supporting term nearby.",
+    "pagination": "None: rows arrive in the request or are read from local CSV files in one pass.",
+    "checkpointing": "Stateless by design, because the ledgers or the caller hold the state. `since` scores only tenders first seen after a timestamp; out_name keeps concurrent callers from overwriting each other's output.",
+    "outputs": [
+      "<out_name>.csv under govt-tenders/opportunities, default matches_latest.csv: tier, score, matched, evidence, lead_key, source, tender_id, ref_no, title, organisation, published, closing, link, status, first_seen, last_seen, ledger",
+      "inline new_rows, compact (tier, score, lead_key, tender_id, title, source, closing, link) when compact is set, plus by_tier, by_source, rows_mode, dropped_negative and as_of"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-16T12:20:29+00:00",
+    "records_written": 1,
+    "scope": {
+      "discovered": 2,
+      "processed": 2,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/opportunities/publish_verify.csv"
+    ]
+  },
+  "first_saved_at": "2026-09-16T06:37:14.718982"
+}

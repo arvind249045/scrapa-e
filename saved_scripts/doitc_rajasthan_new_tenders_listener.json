@@ -1,0 +1,48 @@
+{
+  "name": "doitc_rajasthan_new_tenders_listener",
+  "description": "DoIT&C Rajasthan tender listener with a full-state ledger: state/ledger.csv holds every listed tender, with the details table and NIB, RFP and corrigendum links for open ones, plus first_seen, last_seen, status and last_change. One listing request per run; opens only new tenders and open ones whose deadline or corrigendum count changed, marked new or updated. PDFs are linked, never downloaded.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-15T11:18:03.132843",
+  "runs": 3,
+  "last_status": "success",
+  "code_chars": 11810,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 9,
+  "publication_status": "verified",
+  "published_at": "2026-09-15T11:18:03.132770",
+  "verified_at": "2026-09-15T11:18:03.132770",
+  "code_sha256": "1225eabb83021fdb6643a26e26c6e2ee1aaafd90e29b271f77cbaa7775cf3729",
+  "workflow_spec": {
+    "source": "DoIT&C Rajasthan tenders: https://doitc.rajasthan.gov.in/Content/Tenders.aspx and each tender's TenderDetails.aspx.",
+    "scope": "Every tender on the DoIT&C listing. The ledger keeps the full state; each run returns only tenders new or changed in that run, or since the `since` param.",
+    "discovery": "Reads the single ASP.NET grid cpMain_grdtenders in one request and compares each row's signature (last date plus the Additional/Corrigendum column) with the ledger, keyed by NIT plus title. New open tenders, and open ones whose signature changed, are opened through their __doPostBack for the details table and document links.",
+    "pagination": "None: the grid renders every tender on one page, so every run refreshes every row. Tenders are opened one at a time because each postback carries the page's ~565 KB view state; the archive is recorded from the listing only.",
+    "checkpointing": "state/ledger.csv (listing fields, details and documents as JSON, sig, first_seen, last_seen, status, last_change, last_changed_at) and state/meta.json persist across runs and are written atomically. A tender whose postback fails keeps its old signature so the next run retries it. A file lock serialises runs. Rows removed from the listing for longer than retention_days (default 365) are dropped.",
+    "outputs": [
+      "state/ledger.csv under /app/datasets/govt-tenders/doitc-rajasthan: the complete state of every listed tender (key, nit, title, last_date, extra, is_open, details, documents, sig, first_seen, last_seen, status, last_change, last_changed_at)",
+      "new_tenders_latest.json and .csv with the rows returned by this run, the same rows inline as new_rows, and as_of for the next `since`"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-15T11:16:37+00:00",
+    "records_written": 9,
+    "scope": {
+      "discovered": 9,
+      "processed": 9,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/doitc-rajasthan/new_tenders_latest.json",
+      "/app/datasets/govt-tenders/doitc-rajasthan/new_tenders_latest.csv",
+      "/app/datasets/govt-tenders/doitc-rajasthan/state/ledger.csv",
+      "/app/datasets/govt-tenders/doitc-rajasthan/state/meta.json"
+    ]
+  },
+  "first_saved_at": "2026-09-15T08:15:34.665544"
+}

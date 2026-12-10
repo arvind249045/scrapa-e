@@ -1,0 +1,47 @@
+{
+  "name": "cppp_new_tenders_listener",
+  "description": "CPPP eProcure tender listener with a full-state ledger: state/ledger.csv holds every tender seen with all its fields plus first_seen, last_seen and status. Re-fetches only organisations whose tender count changed, with a full sweep every 6 hours. Returns only new tenders, or everything since a given `since` timestamp.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-15T11:17:06.726353",
+  "runs": 2,
+  "last_status": "success",
+  "code_chars": 10659,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 2401,
+  "publication_status": "verified",
+  "published_at": "2026-09-15T11:17:06.726175",
+  "verified_at": "2026-09-15T11:17:06.726175",
+  "code_sha256": "baef743ef994cdd4c9e6df82c4deba58c956b831ea6fd0eee79cb34d3ae30519",
+  "workflow_spec": {
+    "source": "CPPP eProcure, https://eprocure.gov.in/eprocure/app, Tenders by Organisation pages (the Active Tenders list is captcha-gated).",
+    "scope": "Every active CPPP tender. The ledger keeps the full state; each run returns only tenders first seen in that run, or since the `since` param.",
+    "discovery": "Reads the organisation list with each organisation's current tender count and compares the counts with state/meta.json to decide which organisations to re-fetch. With no v3 ledger, the first run fetches all of them.",
+    "pagination": "None needed: each organisation's list renders all of its tenders on one page. Only organisations whose count changed are fetched, except for a full sweep of all of them every full_sweep_hours (default 6). Organisations are fetched in parallel (workers, default 6).",
+    "checkpointing": "state/ledger.csv (full rows plus first_seen, last_seen, status) and state/meta.json (version, per-organisation counts, last full sweep) persist across runs and are written atomically. An organisation that fails keeps its old count so the next run retries it. A file lock serialises runs. Rows closed for longer than retention_days (default 60) are dropped.",
+    "outputs": [
+      "state/ledger.csv under /app/datasets/govt-tenders/cppp: the complete state of every tender seen (source, tender_id, ref_no, title, organisation, organisation_chain, published, closing, opening, first_seen, last_seen, status)",
+      "new_tenders_latest.csv with the rows returned by this run, the same rows inline as new_rows, and as_of for the next `since`"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-15T11:15:49+00:00",
+    "records_written": 2401,
+    "scope": {
+      "discovered": 229,
+      "processed": 229,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/cppp/new_tenders_latest.csv",
+      "/app/datasets/govt-tenders/cppp/state/ledger.csv",
+      "/app/datasets/govt-tenders/cppp/state/meta.json"
+    ]
+  },
+  "first_saved_at": "2026-09-15T08:12:52.787835"
+}

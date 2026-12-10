@@ -1,0 +1,44 @@
+{
+  "name": "tenderhunter_new_tenders",
+  "description": "TenderHunter listener: for one site per call (site=gem for GeM bidplus, site=cppp for CPPP eProcure) return only tenders never delivered before, as a batch JSON file of normalized rows (uid, source, tender_id, title, buyer, department, published/closing/opening dates, url, AI/Automation/Software tags). Keeps delivery state in SQLite; pass the previous call's batch_id as ack_batch_id once its rows are safely stored, and unacked rows are re-sent. Called every 30 min by the n8n Tenderhunter workflow.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-15T07:44:15.209836",
+  "runs": 1,
+  "last_status": "success",
+  "code_chars": 17877,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 2479,
+  "publication_status": "verified",
+  "published_at": "2026-09-15T07:44:15.209735",
+  "verified_at": "2026-09-15T07:44:15.209735",
+  "code_sha256": "492f4740b41c593263426e68cdfbab65844c52d1f3c0e6d6332780a420430b60",
+  "workflow_spec": {
+    "source": "GeM bidplus (https://bidplus.gem.gov.in/all-bids-data JSON endpoint, needs an Indian egress IP) and CPPP eProcure (https://eprocure.gov.in/eprocure/app Tenders by Organisation pages, captcha-free).",
+    "scope": "One site per call. GeM: every ongoing bid whose start date is at or after the cutoff (last complete scan minus overlap_hours, or lookback_hours on the first run). CPPP: every active tender on the site. Only tenders not yet delivered (plus unacked leftovers) are returned.",
+    "discovery": "GeM: reads numFound from page 1 of the listing sorted Bid-Start-Date-Latest. CPPP: reads the organisation list with each organisation's active-tender count, then each organisation's full tender list.",
+    "pagination": "GeM: walks pages newest-first 4 at a time until a whole page predates the cutoff (safety stop 1500 pages). CPPP: none needed, each organisation list is one page; organisations are fetched 6 in parallel.",
+    "checkpointing": "SQLite state at /app/datasets/tenderhunter/state.db: every returned tender is stored pending under the batch_id; ack_batch_id on the next call marks it delivered; pending rows are re-sent until acked; the GeM scan boundary advances only after a complete, untruncated scan. Delivered tenders closed over 30 days ago are pruned.",
+    "outputs": [
+      "/app/datasets/tenderhunter/batches/<site>/<batch_id>.json: {site, batch_id, count, tenders: [rows with uid, source, tender_id, title, buyer, department, published_at, closing_at, opening_at, value_inr, quantity, type, url, tags, scope, matched_terms, scraped_at]}; files older than 3 days are removed.",
+      "mcp_save summary: batch_id, count, new, redelivered, acked_previous, scanned, cutoff, scan_complete, download path under /files/."
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 5
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-15T07:44:15.182580+00:00",
+    "records_written": 2479,
+    "scope": {
+      "discovered": 237,
+      "processed": 237,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/tenderhunter/batches/cppp/cppp_20260915_131224_2316e3.json"
+    ]
+  }
+}

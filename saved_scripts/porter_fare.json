@@ -1,0 +1,44 @@
+{
+  "name": "porter_fare",
+  "description": "Porter fare estimates from pickup and drop coordinates. With optional vehicle_type return one microtype; without it return all. Each run randomly selects one session from a configured sheet and records a non-secret token ID.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-28T13:08:18.531673",
+  "runs": 4,
+  "last_status": "success",
+  "code_chars": 8633,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 17,
+  "publication_status": "verified",
+  "published_at": "2026-09-28T13:08:18.531599",
+  "verified_at": "2026-09-28T13:08:18.531599",
+  "code_sha256": "e47e7a85589ae4b15584169e6523ea0da82d5fab4317699ab2528a8b4d215245",
+  "workflow_spec": {
+    "source": "Porter quotation endpoint using team sessions from a configured CSV sheet",
+    "scope": "One quotation request per run for pickup and drop coordinates; returns all vehicle microtypes unless vehicle_type is specified",
+    "discovery": "Caller supplies from_lat, from_lng, to_lat and to_lng, optionally vehicle_type; server environment supplies PORTER_TOKEN_SHEET_URL",
+    "pagination": "None; one quotation request per run; the session sheet is cached locally for 60 seconds",
+    "checkpointing": "Stateless; each run writes fares.json with non-secret session provenance",
+    "outputs": [
+      "/app/datasets/<run>/fares.json"
+    ],
+    "success_criteria": {
+      "min_records": 1,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-28T13:08:18.510845+00:00",
+    "records_written": 17,
+    "scope": {
+      "discovered": 17,
+      "processed": 17,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/porter_fare_20260928130818510845/fares.json"
+    ]
+  },
+  "first_saved_at": "2026-09-24T11:08:40.161968"
+}

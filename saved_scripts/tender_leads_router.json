@@ -1,0 +1,47 @@
+{
+  "name": "tender_leads_router",
+  "description": "One call listens to every tender site in a list (default: the 58 Software Priority sites) and returns only new leads in one de-duplicated schema. It routes each site to the right listener (GeM, DoIT&C Rajasthan, generic NIC GePNIC, or generic tender page), each keeping its own full-state ledger, and probes the egress exit node first. Each site reports success, error, or empty_page (a page the generic listener could not read), so an unreadable site never looks like a quiet day. mode=listen gives new leads plus as_of for `since`; mode=snapshot gives every open tender from every ledger in one CSV",
+  "engine": "camoufox",
+  "saved_at": "2026-09-16T12:40:50.780433",
+  "runs": 4,
+  "last_status": "success",
+  "code_chars": 23854,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 0,
+  "publication_status": "verified",
+  "published_at": "2026-09-16T12:40:50.780180",
+  "verified_at": "2026-09-16T12:40:50.780180",
+  "code_sha256": "4da168505dd9c69257f2f29bcfcd8314ae4651e68fee17d701c31305f0e7e6c4",
+  "workflow_spec": {
+    "source": "The tender sites passed in `sites` (name, url, state, level), by default the 58 sites of the Software Priority sheet: CPPP, the state and UT e-procurement portals, and central and state IT department and corporation tender pages.",
+    "scope": "Every tender on every listed site. Each site's listener keeps that site's full-state ledger; each router run returns the leads first seen in that run, or since `since`, de-duplicated across sites.",
+    "discovery": "The egress exit node is probed once first, and the run aborts with a clear message if it is down. Each site is then classified once and cached in govt-tenders/router/site_map.json: GeM and DoIT&C Rajasthan go to their dedicated listeners, a site exposing a NIC /nicgep/app or /eprocure/app Tenders by Organisation page goes to nic_gep_tenders_listener, and any other site goes to html_tender_page_listener. Probes that fail on a network error are not cached. A page-listener site that yields fewer than two entries is reported as empty_page and listed in sites_empty rather than as success.",
+    "pagination": "Delegated to each listener: GeM pages its API newest-first, NIC listeners fetch changed organisations plus a rotating slice, and page listeners read one page. Sites run in parallel (site_workers, default 3).",
+    "checkpointing": "Each listener's ledger and meta under govt-tenders/<source>/state persist across runs, so a site that finished its first harvest runs incrementally afterwards, even if the router run that started it was cut short. site_map.json caches routing.",
+    "outputs": [
+      "new_leads_latest.csv: this run's new leads in the lead schema (lead_key, site, state, level, engine, tender_id, ref_no, title, organisation, organisation_chain, published, closing, opening, status, change, link, site_url, first_seen, last_seen, also_on), on Google Drive when configured, else on the volume",
+      "all_tenders_snapshot.csv in snapshot mode: every open tender from every ledger, de-duplicated (gzipped when kept on the volume)",
+      "inline new_rows, per_site status (success, error or empty_page), sites_failed, sites_empty, egress, download links and as_of for the next `since`"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-16T12:40:41+00:00",
+    "records_written": 0,
+    "scope": {
+      "discovered": 3,
+      "processed": 3,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/router/new_leads_latest.csv",
+      "/app/datasets/govt-tenders/router/site_map.json"
+    ]
+  },
+  "first_saved_at": "2026-09-15T12:28:21.454996"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "tender_social_filter",
+  "description": "NGO and social-sector tender filter: ngo, social-work and research tiers, context bonus, civil/supply/IT/Hindi-works negatives, NGO-as-officer exclusion, social-setting gates",
+  "engine": "camoufox",
+  "saved_at": "2026-09-24T06:12:07.665211",
+  "runs": 3,
+  "last_status": "success",
+  "code_chars": 25560,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 28,
+  "publication_status": "verified",
+  "published_at": "2026-09-24T06:12:07.665133",
+  "verified_at": "2026-09-24T06:12:07.665133",
+  "code_sha256": "7c40ff4eb8b1576a99aa4e95923bf94ace7b0954ecdf1ac18661bc703f3a6a8e",
+  "workflow_spec": {
+    "source": "Tender rows from the full-state ledgers under /app/datasets/govt-tenders (default), a CSV given by csv_path, or a rows array posted by the caller (the router's new_rows from n8n).",
+    "scope": "Every supplied open tender is scored on its title; those matching the ngo, social or research tiers above min_score (or >= 0 in recall mode) are returned. Closed and expired tenders are skipped unless include_closed is set; published_from keeps only tenders posted on or after a date.",
+    "discovery": "Keyword tiers over the tender title: ngo 100 (the tender names NGOs, voluntary organisations, Section 8 or not-for-profit bidders; NGO next to transit, mess, officer, quarters, constable, police, DRDO or facility is read as Non-Gazetted Officer and ignored), social 80 (delivery work: awareness, IEC and BCC, mobilisation, counselling, helplines, skilling for a target group, and running a facility or acting as implementing agency only when a social setting is named), research 60 (social audit, impact assessment, evaluation, baseline and endline surveys, third-party monitoring). Context words (anganwadi, ICDS, SHG, Swachh Bharat, divyang, NRLM, tribal) add +15 each up to +30 only to a tender that hit a tier. Negatives (civil works, repairs, goods and furniture, printing, waste handling, EIA, manpower outsourcing, IT builds, Hindi works vocabulary) score -60 each. Letter-spaced Kerala titles are joined; IEC followed by a number is an electrical standard; GeM category labels (as a Service, Survey or Market Research Services) are stripped before scoring. Regression set: 23 of 24 wanted titles kept, 45 of 45 noise titles dropped.",
+    "pagination": "None: rows arrive in the request or are read from local CSV files in one pass.",
+    "checkpointing": "Stateless; the ledgers or the caller hold the state. since scores only tenders first seen after a timestamp; out_name keeps concurrent callers apart.",
+    "outputs": [
+      "<out_name>.csv under govt-tenders/opportunities, default social_latest.csv: tier, score, matched, evidence, lead_key, source, tender_id, ref_no, title, organisation, published, published_parsed, closing, link, status, first_seen, last_seen, ledger",
+      "inline new_rows (compact when compact is set), plus by_tier, by_source, dropped_negative, dropped_published_before, kept_without_published_date and as_of"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-24T06:11:15+00:00",
+    "records_written": 28,
+    "scope": {
+      "discovered": 170554,
+      "processed": 170554,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/opportunities/social_latest.csv"
+    ]
+  },
+  "first_saved_at": "2026-09-24T06:00:28.179147"
+}

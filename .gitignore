@@ -1,0 +1,66 @@
+# Environment & Secrets
+.env
+*.env
+cookies.json
+
+# Persistent browser profiles. These hold LIVE SESSION COOKIES — committing one
+# publishes a logged-in session for whatever account created it. Laptop A's working
+# tree already had an untracked linkedin_persistent_profile/, one `git add .` away
+# from being pushed to a public repo.
+*_persistent_profile/
+*_profile/
+user_data_dir/
+.playwright_profile/
+linkedin_persistent_profile/
+
+# Scraped Output Data & Large Artifacts
+artifacts/
+downloads/
+*_output.json
+*.json
+!package.json
+!tsconfig.json
+# Seed scripts ship WITH their library metadata, so those must be tracked. The
+# blanket *.json rule above silently swallowed one and it never reached the repo.
+!seed_scripts/*.json
+
+# Saved workflow specs exported from the Railway volume must be tracked too.
+!saved_scripts/*.json
+
+# The Tender Hunter n8n workflow export ships with the project.
+!docs/tenders/*.json
+
+# Research session datasets (can be tens of MB per run).
+# *.jsonl is NOT covered by the *.json rule above — it needs its own line.
+datasets/
+*.jsonl
+
+# Scraped result sets. Laptop A's tree had five untracked CSVs of harvested lead and
+# internship data; none of that belongs in version history.
+*.csv
+*.tsv
+*.xlsx
+
+# Runtime logs from long harvest and repair jobs.
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+ENV/
+
+# Docker & OS
+.DS_Store
+Thumbs.db
+
+# Self-tunnel state. tunnel.json carries the live public URL and is written into the
+# repo so the host can read it — it must never be committed.
+tunnel.json
+
+# MCP client config. Holds a live bearer token for the tunnelled server, so it is
+# ignored while .mcp.json.example (placeholders only) is tracked.
+.mcp.json

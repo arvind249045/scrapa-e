@@ -1,0 +1,47 @@
+{
+  "name": "html_tender_page_listener",
+  "description": "Generic listener for any organisation's own tender page: pass url and site. Extracts tender-like links and rows (tender, RFP, EOI, NIT, bid, corrigendum, PDFs), falls back to headless Chromium for JavaScript pages, keeps a full-state ledger per site, and returns only new entries or everything since `since`. Documents are linked, never downloaded. write_csv=false skips the per-run CSV (the router reads rows inline).",
+  "engine": "camoufox",
+  "saved_at": "2026-09-15T12:49:59.014460",
+  "runs": 2,
+  "last_status": "success",
+  "code_chars": 10283,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 0,
+  "publication_status": "verified",
+  "published_at": "2026-09-15T12:49:59.014372",
+  "verified_at": "2026-09-15T12:49:59.014372",
+  "code_sha256": "c7002762480b929863a7aef2f2869eee5e948e53dc4aa03b1a209d8e803cf67c",
+  "workflow_spec": {
+    "source": "Any organisation's own tender page given by url (IT departments, state IT corporations, PSUs).",
+    "scope": "Every tender entry currently listed on the page. The per-site ledger keeps the full state; each run returns only entries first seen in that run, or since the `since` param.",
+    "discovery": "Fetches the page as plain HTML and, if that yields fewer than min_items entries and render is auto, renders it in headless Chromium through the egress proxy. Entries are links whose text, address or row mentions a tender, RFP, EOI, NIT, bid, corrigendum, quotation or empanelment, or that point at a PDF; navigation menus are skipped.",
+    "pagination": "One page per run: the listing page given by url.",
+    "checkpointing": "state/ledger.csv (key, site, title, url, context, dates, first_seen, last_seen, status) and state/meta.json under govt-tenders/pages/<slug> persist across runs and are written atomically. Entries that disappear are marked removed only when the page clearly still worked. A file lock serialises runs per site.",
+    "outputs": [
+      "state/ledger.csv: the complete state of every tender entry seen on the page",
+      "new_tenders_latest.csv with the rows returned by this run (skipped with write_csv=false), the same rows inline as new_rows, and as_of for the next `since`"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-15T12:49:54+00:00",
+    "records_written": 0,
+    "scope": {
+      "discovered": 1,
+      "processed": 1,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/pages/www_cdac_in_index_aspx/new_tenders_latest.csv",
+      "/app/datasets/govt-tenders/pages/www_cdac_in_index_aspx/state/ledger.csv",
+      "/app/datasets/govt-tenders/pages/www_cdac_in_index_aspx/state/meta.json"
+    ]
+  },
+  "first_saved_at": "2026-09-15T12:21:05.919878"
+}

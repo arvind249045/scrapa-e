@@ -1,0 +1,48 @@
+{
+  "name": "gem_award_search",
+  "description": "Agent tool: search GeM's closed-bid archive with several keywords and return what similar contracts were awarded at (rank-1 seller and price, ranked prices, sellers, qualified, buyer, contract duration, result, contract and bid PDF links) plus each bid's eligibility from its bid or RA PDF and every file it links (parent bid, RFP, ATC, scope): turnover, experience, OEM turnover, past performance, MSE/startup relaxations, EMD, ePBG, documents, criteria passages, document list. Cached by bid id. Params: keywords[], years (3), max_results (15), pages_per_keyword (5), only_priced, eligibility (true",
+  "engine": "camoufox",
+  "saved_at": "2026-09-17T10:42:42.798601",
+  "runs": 7,
+  "last_status": "success",
+  "code_chars": 21473,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 2,
+  "publication_status": "verified",
+  "published_at": "2026-09-17T10:42:42.798525",
+  "verified_at": "2026-09-17T10:42:42.798525",
+  "code_sha256": "5220b8bfcefffd2d73061632a8f26237e686ac2b66290e4396bba030ef78de34",
+  "workflow_spec": {
+    "source": "GeM public bid archive (bidplus.gem.gov.in/all-bids-data, completed bids), each bid's public result page (getBidResultView), and its bid or RA document PDF with every file it links or embeds, including an auction's parent bid (read through document_bundle_text, in memory)",
+    "scope": "Closed GeM bids whose titles contain all words of any given keyword, closed within the last `years` years; up to 8 keywords per call; eligibility read only for the bids returned, up to max_files documents each",
+    "discovery": "One full-text listing search per keyword (quoted phrase first, unquoted fallback), newest first, filtered locally on title words and closing date",
+    "pagination": "Listing pages 1..pages_per_keyword per query (10 bids a page), stopping early at an empty page or once bids are older than the window",
+    "checkpointing": "Final result pages and their eligibility criteria are cached by bid id and parser version in /app/datasets/govt-tenders-awards/cache.json under a file lock, so repeat searches only re-read listings; documents are never written to disk",
+    "outputs": [
+      "inline results[] with l1_seller, l1_price, winner_rank, prices[], sellers, qualified, buyer, closed_on, contract_duration, eligibility{fields, buyer_terms, documents[], files_read, parent_bid_document}, result_url, contract_url, document_url",
+      "summary with l1_min, l1_median, l1_max",
+      "/app/datasets/govt-tenders-awards/last_search.json",
+      "/app/datasets/govt-tenders-awards/cache.json"
+    ],
+    "success_criteria": {
+      "min_records": 1,
+      "max_failures": 10
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-17T10:41:53+00:00",
+    "records_written": 2,
+    "scope": {
+      "discovered": 5,
+      "processed": 5,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders-awards/last_search.json",
+      "/app/datasets/govt-tenders-awards/cache.json"
+    ]
+  },
+  "first_saved_at": "2026-09-17T08:10:49.333032"
+}

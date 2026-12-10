@@ -1,0 +1,47 @@
+# Heavy browser stack, deliberately separated from requirements.txt.
+#
+# `python -m camoufox fetch` (which downloads the Camoufox browser — hundreds of MB)
+# sits directly below the layer that installs this file. Docker invalidates every
+# layer below a changed one, so if these lived in the same file as the server deps,
+# bumping an mcp/uvicorn pin would re-download the browsers. It has happened twice.
+#
+# Only edit this file when you actually intend to rebuild the browser stack.
+
+# PINNED, and the pin is load-bearing. The Dockerfile sed-patches
+#   scrapling/engines/toolbelt/fingerprints.py
+# by matching the literal `chromium_version = 149`, which is what 0.4.12 ships.
+# Leaving this unpinned means a rebuild can pull a newer scrapling where that
+# literal differs, the sed matches nothing, and the browserforge fingerprint
+# mismatch returns — while server.py's runtime pin then forces 132 onto a version
+# that may not want it. Bump deliberately, and re-check both the sed and the
+# runtime pin in server.py when you do.
+scrapling[all]==0.4.12
+
+# Scrapling accepts MCP >=1.27 and otherwise resolves to MCP 2, whose separate
+# mcp-types package occupies the same import namespace as the v1 SDK used by
+# server.py. Pin v1 in this SAME layer so the incompatible files never enter the
+# container image; removing them in a later Docker layer is not reliable after
+# the image is flattened for Railway runtime.
+mcp==1.29.0
+
+# THE ACTUAL FIX for the missing Camoufox.
+#
+# scrapling[all]==0.4.12 does NOT depend on camoufox — verified on Laptop A:
+#   camoufox   NOT INSTALLED (PackageNotFoundError)
+#   /root/.cache/camoufox -> DOES NOT EXIST
+#   python -m camoufox fetch -> "No module named camoufox"
+#
+# So the build was calling `camoufox fetch` on a package that had never been
+# installed, and the `||` fallback swallowed it for an entire deployment cycle. The
+# earlier theory that a newer camoufox had dropped the --browserforge flag was
+# wrong; nothing was ever there to drop it.
+#
+# Left UNPINNED for exactly one build. Pinning a guessed version costs a 10-15
+# minute rebuild per attempt, so: install it, have Laptop A report the resolved
+# version, then pin that. Do not leave this unpinned permanently — that is the same
+# drift that made the scrapling pin necessary.
+#
+# The [geoip] extra (which aligns fingerprint locale/timezone with the proxy IP — a
+# real detection vector when you are running 12 proxies) is deliberately NOT enabled
+# yet. One variable at a time: get base Camoufox working first.
+camoufox

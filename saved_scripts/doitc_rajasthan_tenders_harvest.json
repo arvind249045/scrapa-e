@@ -1,0 +1,46 @@
+{
+  "name": "doitc_rajasthan_tenders_harvest",
+  "description": "Harvest open DoIT&C Rajasthan tenders from doitc.rajasthan.gov.in/Content/Tenders.aspx: open each tender's details page and record its details table plus links to its NIB, RFP, corrigendum and other PDFs, labelled by type, without downloading them. Writes small JSON and CSV files.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-15T07:35:58.382868",
+  "runs": 1,
+  "last_status": "success",
+  "code_chars": 6947,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 9,
+  "publication_status": "verified",
+  "published_at": "2026-09-15T07:35:58.382797",
+  "verified_at": "2026-09-15T07:35:58.382797",
+  "code_sha256": "4f0aa4bde724cda749cd0a38a7f94edc01889d2c6252f0c5e5a4e92ae4b432e0",
+  "workflow_spec": {
+    "source": "DoIT&C Rajasthan tenders: https://doitc.rajasthan.gov.in/Content/Tenders.aspx and each tender's TenderDetails.aspx.",
+    "scope": "Open tenders (last date of submission today or later) plus rows whose date cannot be parsed. include_closed=true takes the whole archive of about 1,250 tenders.",
+    "discovery": "Parses the single ASP.NET grid cpMain_grdtenders, then replays each row's __doPostBack to open TenderDetails.aspx and collect its details table and PDF links. PDFs are linked, not downloaded; reading them happens downstream.",
+    "pagination": "None: the grid renders every tender on one page. Tenders are opened one at a time because each postback carries the page's ~565 KB view state.",
+    "checkpointing": "Each tender's details and document links are appended to runs/<run_id>/tenders.jsonl; a rerun with the same run_id skips finished tenders.",
+    "outputs": [
+      "doitc_rajasthan_tenders_<run_id>.json and .csv plus doitc_rajasthan_tenders_latest.json and .csv under /app/datasets/govt-tenders/doitc-rajasthan: NIT, title, last date, open flag, details table, and NIB, RFP, corrigendum and other document URLs"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-15T07:32:42.148156+00:00",
+    "records_written": 9,
+    "scope": {
+      "discovered": 9,
+      "processed": 9,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/doitc-rajasthan/doitc_rajasthan_tenders_2026-09-15.json",
+      "/app/datasets/govt-tenders/doitc-rajasthan/doitc_rajasthan_tenders_2026-09-15.csv",
+      "/app/datasets/govt-tenders/doitc-rajasthan/doitc_rajasthan_tenders_latest.json",
+      "/app/datasets/govt-tenders/doitc-rajasthan/doitc_rajasthan_tenders_latest.csv"
+    ]
+  }
+}

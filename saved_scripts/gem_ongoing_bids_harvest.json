@@ -1,0 +1,43 @@
+{
+  "name": "gem_ongoing_bids_harvest",
+  "description": "Harvest every ongoing bid and reverse auction on GeM (bidplus.gem.gov.in/all-bids) through its listing API from an Indian IP, merging a second sort order when bids shift between pages mid-crawl, into one CSV with bid number, items, ministry, department, dates, flags and a bid document link. Keeps only the latest CSV and deletes its checkpoints on success, to fit a small volume.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-15T07:56:23.323778",
+  "runs": 1,
+  "last_status": "success",
+  "code_chars": 8720,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 42616,
+  "publication_status": "verified",
+  "published_at": "2026-09-15T07:56:23.323706",
+  "verified_at": "2026-09-15T07:56:23.323706",
+  "code_sha256": "747d6507e767294d3874b9df1da80012f38a66c20c59cc594ff6786ecfea7cd8",
+  "workflow_spec": {
+    "source": "GeM BidPlus, https://bidplus.gem.gov.in/all-bids, through its listing API POST /all-bids-data (10 bids per page, CSRF token read from the page). Must be reached from an Indian IP; scrapa's Tailscale exit node provides one.",
+    "scope": "Every ongoing bid and reverse auction listed on GeM at run time (bidStatusType=ongoing_bids).",
+    "discovery": "Reads numFound from page 1 of the listing API, with retries, and derives the page count from it.",
+    "pagination": "Fetches every listing page in parallel (workers param, default 6). Bids move between pages mid-crawl, so if unique-bid coverage is below min_coverage (default 0.98) after the first sort order, a second sort order runs and the passes are merged by bid id.",
+    "checkpointing": "Every fetched page is appended as flattened rows to runs/<run_id>/pages_<sort>.jsonl; a rerun with the same run_id skips pages already fetched. The run directory is deleted once a run completes unless keep_checkpoints=true.",
+    "outputs": [
+      "gem_ongoing_bids_latest.csv under /app/datasets/govt-tenders/gem: bid number, type, parent bid, items, quantity, ministry, department, start and end dates, high-value, rate-contract and global-tendering flags, bid document URL. keep_history=true adds a dated copy and write_json=true adds JSON."
+    ],
+    "success_criteria": {
+      "min_records": 20000,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-15T07:34:26.176847+00:00",
+    "records_written": 42616,
+    "scope": {
+      "discovered": 4295,
+      "processed": 4295,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/gem/gem_ongoing_bids_latest.csv"
+    ]
+  }
+}

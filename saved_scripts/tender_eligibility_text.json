@@ -1,0 +1,45 @@
+{
+  "name": "tender_eligibility_text",
+  "description": "Eligibility text for a batch of tender rows, for an LLM to judge fit. GeM: the bid PDF plus every file it links or embeds (buyer documents, ATC, scope of work, RFP, specs, BOQs) via document_bundle_text; fields (turnover, experience, EMD, relaxations, contract period) and the criteria passages of each file (qualification sections and eligibility annexures), with a documents list and scanned-file flags. NIC GePNIC and CPPP: detail page (RFPs are captcha-gated). Other links: the document bundle or page text. Pass rows=[{lead_key, engine, site_url, link, tender_id, organisation, title}].",
+  "engine": "camoufox",
+  "saved_at": "2026-09-17T10:44:15.223205",
+  "runs": 4,
+  "last_status": "success",
+  "code_chars": 15244,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 1,
+  "publication_status": "verified",
+  "published_at": "2026-09-17T10:44:15.223131",
+  "verified_at": "2026-09-17T10:44:15.223131",
+  "code_sha256": "8768b2bff9c1e27b60638774fe1a6974676ab185f18bf959371696f352bdd21d",
+  "workflow_spec": {
+    "source": "GeM bid document PDFs and every document they link or embed (read through document_bundle_text), NIC GePNIC and CPPP tender detail pages, and direct tender document links from html page listeners",
+    "scope": "Exactly the tender rows passed in params.rows (capped at max_rows, default 40); one result per row; up to max_files (25) documents per GeM or document row",
+    "discovery": "Rows come from the caller (the Tenderhunter n8n flow after its keyword filter). GeM and document rows expand to their nested documents breadth first; NIC rows are located through the portal's Tenders by Organisation page, then the organisation's tender list, matched on tender_id",
+    "pagination": "NIC organisation tender lists are followed through their Next links (up to 40 pages) until the tender_id is found",
+    "checkpointing": "Stateless per call: each run is a small batch; results are written to /app/datasets/govt-tenders/eligibility/latest.json and returned inline; documents are read in memory and never saved. A failed row is returned with ok=false and an error",
+    "outputs": [
+      "inline results[]: lead_key, tender_id, title, ok, method, fields{}, documents[] (name, kind, pages, url, also_at, parent, error), text with criteria passages per file, error",
+      "/app/datasets/govt-tenders/eligibility/latest.json"
+    ],
+    "success_criteria": {
+      "min_records": 1,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-17T10:44:03.806790+00:00",
+    "records_written": 1,
+    "scope": {
+      "discovered": 1,
+      "processed": 1,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/eligibility/latest.json"
+    ]
+  },
+  "first_saved_at": "2026-09-17T06:09:58.727786"
+}

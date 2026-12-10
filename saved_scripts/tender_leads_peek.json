@@ -1,0 +1,44 @@
+{
+  "name": "tender_leads_peek",
+  "description": "Read-only peek: how many tenders are new since the last production run. Runs the live tender_leads_router against a throwaway /tmp copy of the production ledgers, then deletes it; no ledger is ever written. sites=\"all\" (default) hits every router site plus GeM (~60); or pass a list of names/URLs. Returns total_new, new_by_site, new_rows and latest_peek.csv.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-17T06:40:38.170075",
+  "runs": 1,
+  "last_status": "success",
+  "code_chars": 9420,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 0,
+  "publication_status": "verified",
+  "published_at": "2026-09-17T06:40:38.170003",
+  "verified_at": "2026-09-17T06:40:38.170003",
+  "code_sha256": "62ab6a0662c9b94a1be2603e87214865ce3c34202339282c13ed78ae6ac76246",
+  "workflow_spec": {
+    "source": "The same ~60 Indian tender sites as the Tenderhunter production run (tender_leads_router's built-in 58 plus GeM), through the live router and listener code",
+    "scope": "sites='all' hits every site; a list of names or URLs hits only those",
+    "discovery": "Delegated to the live tender_leads_router and its cached site map (copied read-only)",
+    "pagination": "Delegated to the listeners, restricted to additions: GeM stops after seen pages without a weekly crawl, NIC re-reads only organisations whose count changed",
+    "checkpointing": "None by design: each peek compares against a fresh read-only copy of the production ledgers in /tmp and deletes it afterwards, so repeated peeks never move any ledger; only the production run does",
+    "outputs": [
+      "inline total_new, new_by_site, per_site, new_rows",
+      "/app/datasets/govt-tenders-peek/latest_peek.csv (overwritten each peek)"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 1
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-17T06:40:35+00:00",
+    "records_written": 0,
+    "scope": {
+      "discovered": 1,
+      "processed": 1,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders-peek/latest_peek.csv"
+    ]
+  }
+}

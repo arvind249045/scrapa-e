@@ -1,0 +1,46 @@
+{
+  "name": "nic_gep_tenders_listener",
+  "description": "Generic listener for any NIC GePNIC e-procurement portal (CPPP and most state and UT portals): pass base_url and portal. Keeps a full-state ledger per portal and, after the first run, never re-reads the whole portal: it fetches only the organisations whose tender count changed plus a rotating slice of the least recently verified ones, so every run costs about the same. Returns only new tenders, or everything since `since`.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-16T05:59:11.005252",
+  "runs": 3,
+  "last_status": "success",
+  "code_chars": 14148,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 117,
+  "publication_status": "verified",
+  "published_at": "2026-09-16T05:59:11.005150",
+  "verified_at": "2026-09-16T05:59:11.005150",
+  "code_sha256": "c9727da18303680c549fdd9a4997ec814069eeb2b6dbfaf659a22d44deac7d80",
+  "workflow_spec": {
+    "source": "Any NIC GePNIC e-procurement portal given by base_url (…/nicgep/app or …/eprocure/app), read through its captcha-free Tenders by Organisation pages.",
+    "scope": "Every active tender on the given portal. The per-portal ledger keeps the full state; each run returns only tenders first seen in that run, or since the `since` param.",
+    "discovery": "Reads the organisation list with each organisation's tender count and compares it with state/meta.json. The first run fetches every organisation. Later runs fetch the organisations whose count changed, which is exact for tenders added or removed, plus a rotating slice of the least recently verified organisations (sweep_fraction, default 0.15, or sweep_orgs), which catches an add and a remove that cancel out in the count.",
+    "pagination": "Each organisation's list is fetched through its session DirectLink, following Next pages when long lists paginate. Organisations are fetched in parallel (workers, default 6). No run after the first reads the whole portal unless full_sweep is passed.",
+    "checkpointing": "state/ledger.csv and state/meta.json under govt-tenders/nic/<slug> (or out_dir) persist across runs and are written atomically. meta.org_checked records when each organisation was last verified, so the rotation survives restarts, and an organisation that fails keeps its old count so the next run retries it. A file lock serialises runs per portal. Rows closed for longer than retention_days (default 60) are dropped.",
+    "outputs": [
+      "state/ledger.csv: the complete state of every tender seen on the portal (source, tender_id, ref_no, title, organisation, organisation_chain, published, closing, opening, first_seen, last_seen, status)",
+      "new_tenders_latest.csv with the rows returned by this run (skipped with write_csv=false), the same rows inline as new_rows, and as_of for the next `since`"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-16T05:58:44+00:00",
+    "records_written": 117,
+    "scope": {
+      "discovered": 2,
+      "processed": 2,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/nic/etenders_hry_nic_in/state/ledger.csv",
+      "/app/datasets/govt-tenders/nic/etenders_hry_nic_in/state/meta.json"
+    ]
+  },
+  "first_saved_at": "2026-09-15T12:20:09.648128"
+}

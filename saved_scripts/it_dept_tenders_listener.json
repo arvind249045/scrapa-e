@@ -1,0 +1,46 @@
+{
+  "name": "it_dept_tenders_listener",
+  "description": "Tender listener for the central/state IT bodies the generic page listener could not read. Replaces 0-row ledgers for CERT-In (real page is pageid=TENDERLIST, not PUBTENDERS), MeitY (WordPress REST tenders_post; authoritative but currently empty) and UIDAI (Next.js SSR, cards read from the rendered DOM). Writes each source's ledger in the existing page-listener schema so tender_opportunity_filter picks them up with no change.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-16T08:00:09.993472",
+  "runs": 1,
+  "last_status": "success",
+  "code_chars": 11993,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 22,
+  "publication_status": "verified",
+  "published_at": "2026-09-16T08:00:09.993404",
+  "verified_at": "2026-09-16T08:00:09.993404",
+  "code_sha256": "f746c7d463b911d94bd705cc6806fff5b2f99498cef519f40d20032c2de9e707",
+  "workflow_spec": {
+    "source": "CERT-In tender servlet (s2cMainServlet?pageid=TENDERLIST), MeitY WordPress REST custom post type (/cms/wp-json/wp/v2/tenders_post), and UIDAI tenders (uidai.gov.in/en/tenders, Next.js SSR, browser-rendered).",
+    "scope": "Every tender currently listed on each of the three IT-body sites. Each source keeps its own full-state ledger under govt-tenders/pages/<slug>/state/ledger.csv.",
+    "discovery": "Fixed per-source data sources established by recon: CERT-In needs a homepage session cookie then pageid=TENDERLIST (pageid=PUBTENDERS returns 0 bytes and was the original misconfiguration); MeitY exposes an authoritative tenders_post REST collection; UIDAI has no XHR to intercept so its MUI cards are read from the rendered DOM.",
+    "pagination": "MeitY pages the REST collection 100 at a time via per_page/page until a short batch. UIDAI walks /en/tenders?page=N&limit=10 up to max_pages and stops when a page contributes no new titles. CERT-In is a single page.",
+    "checkpointing": "Each source's ledger.csv persists across runs: first_seen is kept for known keys, last_seen is refreshed, and rows that disappear from the listing are marked status=removed.",
+    "outputs": [
+      "govt-tenders/pages/<slug>/state/ledger.csv per source, in the 9-column page-listener schema (key, site, title, url, context, dates, first_seen, last_seen, status) so tender_opportunity_filter reads it unchanged",
+      "inline new_rows for tenders first seen in this run, plus per_source status, ledger row counts and /files download paths"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-16T07:59:06+00:00",
+    "records_written": 22,
+    "scope": {
+      "discovered": 3,
+      "processed": 3,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/pages/www_cert_in_org_in_s2cmainservlet/state/ledger.csv",
+      "/app/datasets/govt-tenders/pages/www_meity_gov_in_tenders/state/ledger.csv",
+      "/app/datasets/govt-tenders/pages/uidai_gov_in_en_tenders/state/ledger.csv"
+    ]
+  }
+}

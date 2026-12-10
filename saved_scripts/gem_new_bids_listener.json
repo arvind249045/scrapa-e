@@ -1,0 +1,47 @@
+{
+  "name": "gem_new_bids_listener",
+  "description": "GeM BidPlus listener with a full-state ledger of every ongoing bid and reverse auction. A normal run reads the listing newest-first and stops after 3 pages with nothing new, so it costs a handful of requests. A full reconcile runs only weekly (full_sweep_hours, default 168) and marks bids that vanished as withdrawn; status follows end_date on every run. Returns only new bids, or everything since `since`.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-16T06:00:15.062298",
+  "runs": 4,
+  "last_status": "success",
+  "code_chars": 12330,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 333,
+  "publication_status": "verified",
+  "published_at": "2026-09-16T06:00:15.062213",
+  "verified_at": "2026-09-16T06:00:15.062213",
+  "code_sha256": "ccabacc920fc07a08a378c41f4a2f40d18b5e62aca88626224b472ac4482338a",
+  "workflow_spec": {
+    "source": "GeM BidPlus all-bids listing (bidplus.gem.gov.in/all-bids-data), the JSON API behind the ongoing bids page, reached through the Indian exit node.",
+    "scope": "Every ongoing GeM bid and reverse auction. The ledger keeps the full state; each run returns only bids first seen in that run, or since the `since` param.",
+    "discovery": "The listing is read newest-first (Bid-Start-Date-Latest). A normal run walks pages until stop_after_seen_pages pages (default 3) bring nothing new. The first run, and a reconcile every full_sweep_hours (default 168, so weekly), crawls every page instead, with a second pass sorted by end date and a coverage check to fill gaps from pages shifting mid-crawl.",
+    "pagination": "10 bids per page, fetched in parallel (workers, default 6) during a full crawl and sequentially newest-first otherwise; each page has 5 retries with session refresh.",
+    "checkpointing": "state/ledger.csv and state/meta.json under govt-tenders/gem persist across runs and are written atomically; a first-run crawl writes state only once coverage is reached, so an interrupted first run does not leave a partial ledger. A file lock serialises runs. Rows closed for longer than retention_days (default 60) are dropped.",
+    "outputs": [
+      "state/ledger.csv: the complete state of every bid seen (source, bid_number, bid_id, type, parent_bid_number, items, quantity, ministry, department, start_date, end_date, high_value, rate_contract, global_tendering, url, first_seen, last_seen, status)",
+      "new_bids_latest.csv with the rows returned by this run, the same rows inline as new_rows, and as_of for the next `since`"
+    ],
+    "success_criteria": {
+      "min_records": 0,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-16T05:59:34+00:00",
+    "records_written": 333,
+    "scope": {
+      "discovered": 42,
+      "processed": 42,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/gem/new_bids_latest.csv",
+      "/app/datasets/govt-tenders/gem/state/ledger.csv",
+      "/app/datasets/govt-tenders/gem/state/meta.json"
+    ]
+  },
+  "first_saved_at": "2026-09-15T08:07:05.145804"
+}

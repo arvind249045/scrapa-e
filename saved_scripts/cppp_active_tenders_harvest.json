@@ -1,0 +1,44 @@
+{
+  "name": "cppp_active_tenders_harvest",
+  "description": "Harvest every active tender on CPPP eProcure (eprocure.gov.in/eprocure/app) through the captcha-free Tenders by Organisation pages, verify each organisation's count, and write one CSV with tender ID, reference, title, organisation chain and published, closing and opening dates. Keeps only the latest CSV and deletes its checkpoints on success, to fit a small volume.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-15T07:36:32.021000",
+  "runs": 2,
+  "last_status": "success",
+  "code_chars": 7309,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 2478,
+  "publication_status": "verified",
+  "published_at": "2026-09-15T07:36:32.020932",
+  "verified_at": "2026-09-15T07:36:32.020932",
+  "code_sha256": "4ad8c0ebf20c69b628dde4486c678c0c155a11b06170124496b573147e5c2afc",
+  "workflow_spec": {
+    "source": "CPPP eProcure, https://eprocure.gov.in/eprocure/app, using the Tenders by Organisation pages because the Active Tenders list is captcha-gated.",
+    "scope": "Every active tender listed under every organisation on the Tenders by Organisation page at run time.",
+    "discovery": "Reads the organisation list with each organisation's active-tender count, then opens each organisation's full tender list through its session-bound DirectLink.",
+    "pagination": "None needed: each organisation's list renders all of its tenders on one page. Organisations are fetched in parallel (workers param, default 6).",
+    "checkpointing": "Each organisation's parsed rows are appended to runs/<run_id>/orgs.jsonl; a rerun with the same run_id skips organisations already done, but re-fetches any whose tender count has changed since. The run directory is deleted once a run completes unless keep_checkpoints=true.",
+    "outputs": [
+      "cppp_active_tenders_latest.csv under /app/datasets/govt-tenders/cppp: tender_id, ref_no, title, organisation, organisation_chain, published, closing, opening. keep_history=true adds a dated copy and write_json=true adds JSON."
+    ],
+    "success_criteria": {
+      "min_records": 500,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-15T07:36:04.097180+00:00",
+    "records_written": 2478,
+    "scope": {
+      "discovered": 237,
+      "processed": 237,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders/cppp/cppp_active_tenders_latest.csv"
+    ]
+  },
+  "first_saved_at": "2026-09-15T07:23:42.236578"
+}

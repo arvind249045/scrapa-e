@@ -1,0 +1,45 @@
+{
+  "name": "harvest_woocommerce_store_products",
+  "description": "Fresh full-catalogue harvest of any WooCommerce store exposing the Store API (verified on dreammakeup.in): discovers scope by paginating /wp-json/wc/store/v1/products?per_page=100 until exhausted, normalises prices/stock/categories/shade attributes, checkpoints each page, resumes an interrupted run, and writes products.jsonl + products.csv under /app/datasets.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-16T11:54:41.980485",
+  "runs": 1,
+  "last_status": "success",
+  "code_chars": 3683,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 389,
+  "publication_status": "verified",
+  "published_at": "2026-09-16T11:54:41.980351",
+  "verified_at": "2026-09-16T11:54:41.980351",
+  "code_sha256": "9e28acc05dbde9604fddd4fcd4a0f7db0770a56df749bcb7d6e13be2c2ab53a8",
+  "workflow_spec": {
+    "source": "WooCommerce Store API at {base_url}/wp-json/wc/store/v1/products",
+    "scope": "Every published product in the store, all pages",
+    "discovery": "Paginates per_page=100 from page 1 until an empty or short page is returned; X-WP-TotalPages honoured when present",
+    "pagination": "per_page=100 page=N loop, internal, no agent orchestration",
+    "checkpointing": "Each fetched page written to pages/page_N.json; a completed run resumes by skipping pages already on disk",
+    "outputs": [
+      "/app/datasets/<run_name>/products.jsonl",
+      "/app/datasets/<run_name>/products.csv"
+    ],
+    "success_criteria": {
+      "min_records": 100,
+      "max_failures": 2
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-16T11:54:41.901880+00:00",
+    "records_written": 389,
+    "scope": {
+      "discovered": 389,
+      "processed": 389,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/dreammakeup_products_wf/products.jsonl",
+      "/app/datasets/dreammakeup_products_wf/products.csv"
+    ]
+  }
+}

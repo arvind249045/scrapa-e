@@ -1,0 +1,21 @@
+# Laptop B authors on Windows; Laptop A runs Linux containers. Without this,
+# core.autocrlf can commit CRLF endings and the container dies at boot with
+#   bash: ./entrypoint.sh: /bin/bash^M: bad interpreter
+# Force LF for everything that the Linux side executes or parses.
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
+
+# Never line-ending-mangle binary artifacts.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.mp4  binary
+*.webm binary
+*.pdf  binary

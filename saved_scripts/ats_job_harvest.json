@@ -1,0 +1,47 @@
+{
+  "name": "ats_job_harvest",
+  "description": "Harvest public job postings from company ATS boards for hiring-trend, salary and skill-demand analysis. Resolves company names to live boards across Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee and Workable, follows pagination, and normalizes every posting to one schema (title, team, location, posted, url) as JSON + CSV. Use this INSTEAD of scraping job aggregators: the same postings are published at source as documented public JSON with no WAF, no cookies and no robots.txt conflict (naukri.com Disallows Claude agents outright). Critically, it defends against ATS APIs that answer 200 O",
+  "engine": "camoufox",
+  "saved_at": "2026-08-06T12:41:49.935213",
+  "runs": 1,
+  "last_status": "success",
+  "code_chars": 14036,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 61,
+  "publication_status": "verified",
+  "published_at": "2026-08-06T12:41:49.935109",
+  "verified_at": "2026-08-06T12:41:49.935109",
+  "code_sha256": "40662ae5a97f5616ffa5d58af9fc6e361879ce0de5809cf55b308f4f4376a2a2",
+  "workflow_spec": {
+    "source": "Public ATS job boards: Greenhouse (boards-api.greenhouse.io), Lever (api.lever.co), Ashby (api.ashbyhq.com), SmartRecruiters (api.smartrecruiters.com), Recruitee, Workable. All documented, public, unauthenticated JSON endpoints — no login, no cookies, no anti-bot bypass.",
+    "scope": "Every company name passed in `companies`. For each, up to 6 slug spellings are tried against every enabled platform until a board resolves; the full board is then harvested. Companies with no ATS board are reported explicitly in no_ats_board rather than silently omitted.",
+    "discovery": "Scope is discovered from the source at run time, not hardcoded: slug candidates are generated from each company name, and each platform is probed with a nonsense-slug negative control FIRST so that APIs returning 200 OK for nonexistent companies (SmartRecruiters returns totalFound:0 for any invented slug) cannot register as false hits. A hit must return 200, carry >=1 posting, differ from the control signature, and pass a company-name-token check that catches a slug resolving to an unrelated company (Lever 'porter' resolves to a US healthcare firm).",
+    "pagination": "SmartRecruiters caps responses at 100 postings and is paged via &offset=N, looping until len(collected) >= totalFound or MAX_PAGES=20. Greenhouse, Lever, Ashby, Recruitee and Workable return a company's entire board in a single response and require no paging.",
+    "checkpointing": "Each run writes to its own timestamped directory under /app/datasets/<run>. jobs.json, jobs.csv and report.json are written after harvest; report.json additionally records all_misses — every slug/platform combination tried with its rejection reason — so an interrupted or partial run is fully diagnosable and re-runnable by passing the same `run` value. Failures are per-company and non-fatal: one unreachable platform never aborts the run.",
+    "outputs": [
+      "jobs.json — every normalized posting (company, platform, title, team, location, posted, url)",
+      "jobs.csv — same records, flat CSV for spreadsheet/BI use",
+      "report.json — run summary plus negative_controls, resolved boards with endpoints, no_ats_board list, and all_misses with per-attempt rejection reasons"
+    ],
+    "success_criteria": {
+      "min_records": 1,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-08-06T12:41:49.875399+00:00",
+    "records_written": 61,
+    "scope": {
+      "discovered": 3,
+      "processed": 3,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/ats_jobs_20260806_124129/jobs.json",
+      "/app/datasets/ats_jobs_20260806_124129/report.json",
+      "/app/datasets/ats_jobs_20260806_124129/jobs.csv"
+    ]
+  }
+}

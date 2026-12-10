@@ -1,0 +1,45 @@
+{
+  "name": "document_bundle_text",
+  "description": "Read a tender document and every document nested inside it as text: follows PDF link annotations and URLs, DOCX hyperlinks, PDF attachments and ZIP members (GeM buyer docs, ATC/SOW/RFP files, specs, BOQs), breadth first to depth 3 and 25 files, in memory only; a file reached twice is read once with the extra link in also_at. Reads PDF, DOCX, XLSX, ZIP, text; flags scanned PDFs. Library: other scripts exec it with _library and use read_bundle(url) and criteria_windows(text, budget), which picks the passages that state eligibility rules. Params: urls[], text_cap.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-17T10:04:22.940565",
+  "runs": 4,
+  "last_status": "success",
+  "code_chars": 14569,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 3,
+  "publication_status": "verified",
+  "published_at": "2026-09-17T10:04:22.940488",
+  "verified_at": "2026-09-17T10:04:22.940488",
+  "code_sha256": "3461e3e3def136ae5a2a66127fdc85b16db056cdc3a9647d2d47ad089b2313d0",
+  "workflow_spec": {
+    "source": "Tender document URLs (GeM bid documents and any public tender PDF) and every document they link or embed: GeM buyer uploads, fulfilment ATC/SOW/RFP files, marketplace specification files, BOQ spreadsheets, ZIP archives",
+    "scope": "Up to 10 root URLs per call; per root up to 25 files and 3 levels deep",
+    "discovery": "Breadth-first from each root: PDF link annotations and in-text URLs, DOCX hyperlinks, PDF file attachments and embedded files, ZIP members; only document-like links are followed and GeM boilerplate is skipped",
+    "pagination": "Not applicable: every nested document is a single file, fetched with streaming and a 25 MB cap",
+    "checkpointing": "Stateless per call; files are read in memory, deduplicated by SHA-1 within a bundle (extra links kept in also_at), and never written; the last bundle's capped text and criteria passages go to /app/datasets/govt-tenders-bundles/last_bundle.json",
+    "outputs": [
+      "inline bundles[] with each document's name, kind, depth, pages, chars, url, also_at, parent, error and criteria_chars",
+      "/app/datasets/govt-tenders-bundles/last_bundle.json with capped text and criteria passages"
+    ],
+    "success_criteria": {
+      "min_records": 1,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-17T10:04:06+00:00",
+    "records_written": 3,
+    "scope": {
+      "discovered": 1,
+      "processed": 1,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/govt-tenders-bundles/last_bundle.json"
+    ]
+  },
+  "first_saved_at": "2026-09-17T09:49:54.614565"
+}

@@ -1,0 +1,40 @@
+# Server dependencies. Installed in a LATE Docker layer, so bumping a pin here
+# costs seconds — it cannot invalidate the browser download.
+#
+# The browser stack (scrapling + camoufox) lives in requirements-browser.txt
+# precisely so that pinning churn in this file stays cheap. Do not move it back here.
+
+# BUMPED OFF 1.3.0 to get streamable-HTTP.
+#
+# 1.3.0 predates the streamable-HTTP transport entirely, so it could only serve SSE
+# — which is deprecated and which n8n's streamable-HTTP client cannot use. That pin
+# was what forced the SSE-only server, not a preference. server.py now mounts BOTH
+# /mcp (streamable-HTTP) and /sse, which needs an mcp exposing
+# FastMCP.streamable_http_app().
+#
+# THE UPPER BOUND IS NOT OPTIONAL.
+#
+# This was `>=1.9.0` with no ceiling for one commit. It resolved to mcp 2.0.0, which
+# removed the `mcp.server.fastmcp` path entirely, and the container crash-looped on
+# `ModuleNotFoundError: No module named 'mcp.server.fastmcp'`. An unbounded range on
+# a library that has already had one breaking major is a booby trap.
+#
+# Lower bound: streamable-HTTP does not exist before ~1.8, and FastMCP only exposes
+# streamable_http_app() from 1.9. Below that, /mcp cannot be served at all.
+# Upper bound: 2.x restructures the FastMCP import path this server is written
+# against. Supporting 2.x is a real port, not a version bump.
+#
+# Do NOT "fix" a future import error by dropping back to 1.3.0 — that version
+# predates streamable-HTTP, so it silently reverts the server to deprecated SSE-only
+# and breaks n8n. Stay inside this range.
+mcp[cli]==1.29.0
+
+uvicorn
+starlette
+markdownify
+
+# PDF text extraction for scripts. Tender eligibility, scope and EMD terms live in
+# PDFs rather than HTML (DoIT&C Rajasthan, CPPP, GeM bid documents). PyMuPDF ships
+# manylinux wheels, so it needs no system packages and stays in this cheap layer.
+# Scanned image-only PDFs still come back empty; those would need OCR on top.
+pymupdf

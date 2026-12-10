@@ -1,0 +1,16 @@
+{
+  "name": "nse_index_financials",
+  "description": "Harvest full company financials for any NSE index (nifty50/100/200/500) from screener.in company pages — P&L, balance sheet, cash flow, ratios, quarterly, shareholding and CAGR tables — using NSE's published constituent CSV for the symbol list. Resumable: reads existing JSONL, fetches only missing symbols, then writes a flat JSON + deep JSON + CSV with fill rates and top findings.",
+  "engine": "camoufox",
+  "saved_at": "2026-08-03T00:00:00",
+  "runs": 0,
+  "last_status": "seeded",
+  "params_schema": {
+    "index": "nifty50 | nifty100 | nifty200 | nifty500 (default nifty500)",
+    "max_new": "max symbols to fetch this run (default 500)",
+    "workers": "concurrency, capped at 6 (default 3)",
+    "annual_years": "annual columns to keep (default 3)",
+    "quarters": "quarterly columns to keep (default 4)",
+    "outdir": "output dir under /app/datasets (default <index>_financial_picture)"
+  }
+}

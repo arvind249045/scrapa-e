@@ -1,0 +1,9 @@
+{
+  "name": "api_discovery",
+  "description": "Run this FIRST on any unfamiliar site. Answers the one question that decides the whole approach: is the data in the HTML (parse it with Fetcher, skip the browser) or does it arrive by XHR (the API is the target and the DOM is a decoy)? Fetches raw HTML, loads the same URL in a browser, compares visible text, checks framework hydration markers, and captures every JSON request/response with FULL bodies including POST post_data. Returns a verdict plus the endpoints a harvester would replay, ranked by payload size. Not site-specific.",
+  "engine": "camoufox",
+  "saved_at": "2026-08-04T00:00:00",
+  "runs": "0",
+  "last_status": "seeded",
+  "params_schema": "{\"url\": \"REQUIRED \\u2014 the page to inspect\", \"probe_values\": \"list of strings you can SEE on the page; any absent from raw HTML proves client-rendering\", \"settle_seconds\": \"default 5\", \"probe_clicks\": \"int, default 0 \\u2014 click N controls to trigger lazy fetches\", \"run\": \"output dir under /app/datasets\"}"
+}

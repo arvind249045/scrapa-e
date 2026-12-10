@@ -1,0 +1,36 @@
+# Keeps the build context small so `docker build` does not upload tens of MB to
+# the daemon on every run. Note this affects the BUILD CONTEXT only — the repo is
+# bind-mounted at runtime, so excluded files are still visible inside the
+# container. Nothing here needs to be in the image.
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+.gitattributes
+*.md
+# ...except the agent guide, which the server serves at GET /readme and must be in the
+# image. Without this exception COPY finds no such file and the build fails.
+!SCRAPA_AGENT_GUIDE.md
+.vscode/
+.idea/
+.env
+*.env
+
+# Research datasets — can be tens of MB per run and are bind-mounted anyway.
+datasets/
+*.jsonl
+
+# Large media artifacts committed to the repo (the recordings alone are ~21 MB).
+recordings/
+holy_goose_output/
+web_tutorial_mcp/recordings/
+*.mp4
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Tests are bind-mounted, not baked in.
+tests/

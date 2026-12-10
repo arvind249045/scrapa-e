@@ -1,0 +1,44 @@
+{
+  "name": "porter_api",
+  "description": "Porter customer-app API client via mobile-IP egress. Actions: check_exists, send_otp, verify_otp, generic call. Mints a random device_id + installation-id + app-session-id + login-id on send_otp (or reuses any supplied), sends the full session identity headers on every call, and RETURNS the 4 IDs so the caller reuses the same set on verify. Returns Porter status/body, session IDs, egress IP.",
+  "engine": "camoufox",
+  "saved_at": "2026-09-28T04:39:20.441795",
+  "runs": 3,
+  "last_status": "success",
+  "code_chars": 5042,
+  "execution_mode": "complete_saved_workflow",
+  "timeout_seconds": 43200,
+  "last_rows": 1,
+  "publication_status": "verified",
+  "published_at": "2026-09-28T04:39:20.441718",
+  "verified_at": "2026-09-28T04:39:20.441718",
+  "code_sha256": "bd9e7b6ab7f96af55e271ffef854099d865be2c6548c67f7e32fe4e5a46d1e2f",
+  "workflow_spec": {
+    "source": "Porter customer-app gateway customerapp-gateway.porter.in, reached through the Indian mobile-IP egress",
+    "scope": "One Porter API action per run: check_exists, send_otp, verify_otp, or a generic authenticated call supplied by the caller",
+    "discovery": "Action and params come from the caller via mcp_params; session identity (device_id, installation-id, app-session-id, login-id) is minted at random on send_otp when not supplied and returned for reuse on verify; no crawling",
+    "pagination": "None; each run is a single request and response",
+    "checkpointing": "Stateless; each run performs one API call and writes its response to a per-run artifact under /app/datasets",
+    "outputs": [
+      "/app/datasets/<run>/result.json"
+    ],
+    "success_criteria": {
+      "min_records": 1,
+      "max_failures": 0
+    }
+  },
+  "verification": {
+    "workflow_complete": true,
+    "source_fetched_at": "2026-09-28T04:39:20.421964Z",
+    "records_written": 1,
+    "scope": {
+      "discovered": 1,
+      "processed": 1,
+      "failed": 0
+    },
+    "artifacts": [
+      "/app/datasets/porter_20260928043920421690/result.json"
+    ]
+  },
+  "first_saved_at": "2026-09-23T11:27:55.216748"
+}

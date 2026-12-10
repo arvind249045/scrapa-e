@@ -1,0 +1,24 @@
+{
+  "_setup": [
+    "Template for connecting Laptop B's agent to the tunnelled MCP server.",
+    "",
+    "1. On Laptop A:  docker exec scraper-mcp python /app/tunnel.py status",
+    "   -> take `mcp_url` (e.g. https://brave-mouse-fox-99.trycloudflare.com/mcp)",
+    "2. On Laptop A:  docker logs scraper-mcp | grep MCP_AUTH_TOKEN",
+    "   -> take the token. Both values are also in tunnel.json in the repo root.",
+    "3. Copy this file to .mcp.json, substitute both values, then RELOAD the session.",
+    "   MCP servers are read at startup; an already-running session cannot attach one.",
+    "",
+    ".mcp.json is gitignored because it holds a live bearer token. Never commit it.",
+    "Quick-tunnel URLs change every time the tunnel restarts, so expect to update it."
+  ],
+  "mcpServers": {
+    "scrapa": {
+      "type": "http",
+      "url": "https://REPLACE-ME.trycloudflare.com/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_MCP_AUTH_TOKEN"
+      }
+    }
+  }
+}
